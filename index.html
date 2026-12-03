@@ -220,6 +220,8 @@ footer small{color:#93a38b;font-size:14px}
 .plan b{display:block;font:700 22px/1 "Pixelify Sans",monospace}
 .plan small{display:block;color:var(--slate);font-size:12px;font-weight:600;margin-top:6px}
 .plan em{position:absolute;right:10px;top:10px;font-style:normal;font-size:12px;font-weight:800;background:var(--mist);border:2px solid var(--swamp);padding:1px 6px}
+.plan strong{display:block;margin-top:10px;font-size:15px}
+.pnote{font-size:13px;color:var(--slate);margin-top:10px}
 .plan[aria-pressed=true]{background:var(--neon);box-shadow:4px 4px 0 var(--swamp)}
 .plan[aria-pressed=true] em{background:var(--white)}
 .plan:disabled{cursor:default}
@@ -406,6 +408,7 @@ footer small{color:#93a38b;font-size:14px}
         <div class="ctrl">
           <p class="cl">Choose a stake plan</p>
           <div class="plans" id="plans"></div>
+          <p class="pnote" id="planNote"></p>
           <p class="cl" style="margin-top:16px">Choose a test Gobz</p>
           <div class="pkrow" id="pickRow"></div>
           <div class="cbtn"><button class="pb" id="stakeBtn"><svg viewBox="0 0 9 9" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/></svg><span>Stake in the bank</span></button><button class="pb ghost hide" id="unstakeBtn">Unstake</button><button class="tool hide" id="resetBtn">Reset test</button><button class="tool" id="speedBtn"></button></div>
@@ -837,8 +840,11 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
   document.querySelectorAll('.pk').forEach((b) => b.onclick = () => { if (S) return; pick = Number(b.dataset.i); paintPick(); });
   paintPick();
 
-  const perDay = (p) => Math.round(p.per * DAY / (HOUR + REST)).toLocaleString();
-  $('plans').innerHTML = PLANS.map((p, i) => '<button class="plan" data-i="' + i + '"><em>' + p.mult + '</em><b>' + p.name + '</b><small>Lock ' + p.name.toLowerCase() + '</small><small>About ' + perDay(p) + ' $STASH a day</small></button>').join('');
+  const total = (p) => Math.floor(p.lock / (HOUR + REST)) * p.per;
+  const perDay = (p) => Math.round(total(p) / (p.lock / DAY));
+  $('plans').innerHTML = PLANS.map((p, i) => '<button class="plan" data-i="' + i + '"><em>' + p.mult + '</em><b>' + p.name + '</b><small>Lock ' + p.name.toLowerCase() + '</small><strong>' + total(p).toLocaleString() + ' $STASH total</strong><small>' + perDay(p).toLocaleString() + ' $STASH per day</small></button>').join('');
+  const base = perDay(PLANS[0]);
+  $('planNote').textContent = 'Restaking the 24 hour plan every day for 30 days earns about ' + (base * 30).toLocaleString() + ' $STASH. One 30 day lock earns ' + total(PLANS[2]).toLocaleString() + ' $STASH. Longer locks always earn more per day.';
   const paintPlan = () => document.querySelectorAll('.plan').forEach((b) => { b.setAttribute('aria-pressed', String(Number(b.dataset.i) === plan)); b.disabled = !!S; });
   document.querySelectorAll('.plan').forEach((b) => b.onclick = () => { if (S) return; plan = Number(b.dataset.i); paintPlan(); });
   paintPlan();
