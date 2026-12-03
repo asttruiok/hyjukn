@@ -215,6 +215,16 @@ footer small{color:#93a38b;font-size:14px}
 .sheet .pb{margin-top:6px}
 @media (max-width:1040px){.ql{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 @media (max-width:560px){.qst{display:none}.qb{padding:0 16px 18px}.qh{padding:16px}.row2 .pb{flex:1}.done{padding:24px}}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plan{border:2px solid var(--swamp);background:var(--white);padding:12px;text-align:left;cursor:pointer;font:inherit;color:var(--swamp);position:relative}
+.plan b{display:block;font:700 22px/1 "Pixelify Sans",monospace}
+.plan small{display:block;color:var(--slate);font-size:12px;font-weight:600;margin-top:6px}
+.plan em{position:absolute;right:10px;top:10px;font-style:normal;font-size:12px;font-weight:800;background:var(--mist);border:2px solid var(--swamp);padding:1px 6px}
+.plan[aria-pressed=true]{background:var(--neon);box-shadow:4px 4px 0 var(--swamp)}
+.plan[aria-pressed=true] em{background:var(--white)}
+.plan:disabled{cursor:default}
+.plan:disabled:not([aria-pressed=true]){opacity:.4}
+@media (max-width:560px){.plans{grid-template-columns:1fr}}
 .stk{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;margin-top:44px;align-items:start}
 .bankwrap{position:relative;border:2px solid var(--swamp);background:var(--swamp)}
 .bankwrap canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
@@ -389,19 +399,21 @@ footer small{color:#93a38b;font-size:14px}
 <section id="stake" style="border-top:2px solid var(--swamp)">
   <div class="wrap">
     <h2>Stake and stash</h2>
-    <p class="intro">Stake your Gobz in the bank. Every hour the bank takes a 10 minute break, and your goblin slips out of the vault, grabs some $STASH and hides it in the bushes. This is a test preview. Staking goes live after the mint.</p>
+    <p class="intro">Pick a plan and stake your Gobz in the bank. Longer locks earn more. Every hour the bank takes a 10 minute break, and your goblin slips out of the vault, grabs some $STASH and hides it in the bushes. This is a test preview. Staking goes live after the mint.</p>
     <div class="stk">
       <div>
         <div class="bankwrap"><canvas id="bank" width="160" height="90" role="img" aria-label="Staking bank scene"></canvas><span class="hud" id="hudState">Test mode</span></div>
         <div class="ctrl">
-          <p class="cl">Choose a test Gobz</p>
+          <p class="cl">Choose a stake plan</p>
+          <div class="plans" id="plans"></div>
+          <p class="cl" style="margin-top:16px">Choose a test Gobz</p>
           <div class="pkrow" id="pickRow"></div>
-          <div class="cbtn"><button class="pb" id="stakeBtn"><svg viewBox="0 0 9 9" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/></svg><span>Stake in the bank</span></button><button class="pb ghost hide" id="unstakeBtn">Unstake</button><button class="tool" id="speedBtn"></button></div>
+          <div class="cbtn"><button class="pb" id="stakeBtn"><svg viewBox="0 0 9 9" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/></svg><span>Stake in the bank</span></button><button class="pb ghost hide" id="unstakeBtn">Unstake</button><button class="tool hide" id="resetBtn">Reset test</button><button class="tool" id="speedBtn"></button></div>
         </div>
       </div>
       <aside class="tok">
         <div class="tokhead"><img class="px spin" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACUklEQVR42rWXLUxCURTH730jMRqOYCCQDCQTgTGTyQ2SMzGCM5AYe2O8YrA85pgzGZxzjOTenNPNRHKMQCI4golAIDBojIpBz+O+++65H0886X3e/++ec+6551JiaM1SfCN733pdU5PxYqai7sMV+t1y1CGETDYmMFRXHIR/RNTWvptoQdCowsnDSuAZf68LQlXiy1EnNDgMyptdzQghZRBUJS4SPT3eEwJ4vQUKg0FQXXFMFDOvt9CCsPgfWbdHFQcvsV5LHlZCQAEPNEvxTS6bIMVaw5+9TJx1Ny8s88SgPyfD8cr3AsVcrxJ3b8rhF/unxDk7UUKwofBDkMsmtGLu9RbEvkiL/T7ziPv0HvIOHw5WywfIF1JGrkZt5ik/KdYaWwCIvazKGUMobDnqkFw2QZql+MYSVS7e/e5NGYVw6l3i1Luha9WqQJchZvZFWhh/9/lTeK1rls56hlkJM3/a3j7/vZZ5DAWAwoNZ8uDIaGYqCEjEWHAvV3sBXYKMvT2+kOF4Ja2gb7fX+g0JW+Ha99MQhCjxdMt3jC2R+UKK2NWMcf3nc0MExFbDQX++zYHW65oOxyuzTeZ+SpZfH3+qBbAfWHwD8VcIp96Vem/QnwcrIUsEiWFXM5GqHybOb0bO+WUQgG0QID5RIXRjD5oW+wByYVcQInG2FxBWQoCAfIgKwYsXaw0iSna0KYUdErbpqE0pO3NlU4pB8P2CTlvOxhsT1zqYQJ8IKwRrXETCxVrDz3ijg4nKGzA4QInuZbM2AuAPpzwIlsQ7O5z+9/H8G96FoCRCBtTQAAAAAElFTkSuQmCC" alt="$STASH coin"><div><b>STASH</b><span>$STASH token</span></div></div>
-        <div class="tstat"><div><small>Status</small><b id="sStatus">No Gobz staked</b></div><div><small>Timer</small><b id="sTimer">-</b></div><div><small>Stashed</small><b><span id="sEarned">0</span> $STASH</b></div></div>
+        <div class="tstat"><div><small>Status</small><b id="sStatus">No Gobz staked</b></div><div><small>Plan</small><b id="sPlan">-</b></div><div><small>Timer</small><b id="sTimer">-</b></div><div><small>Unlocks</small><b id="sLock">-</b></div><div><small>Stashed</small><b><span id="sEarned">0</span> $STASH</b></div></div>
         <div class="vault" id="vaultBox"><img class="px" id="vaultImg" alt=""><div><small>In the vault</small><b id="vaultName">Empty</b></div></div>
         <div class="split">
           <p><b>10% creator fee on OpenSea</b>, shared out like this:</p>
@@ -808,9 +820,14 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
   const jobs = [L('scene', STK.scene), L('stash', STK.stash), L('vault', STK.vault), L('coin', STK.coin)];
   ['sackR', 'runR', 'pouchL'].forEach((k) => STK[k].forEach((s, i) => jobs.push(L(k + i, s))));
   const SKEY = 'gobz_stake_test_v1';
-  const HOUR = 3600000, REST = 600000, TRIP = 7200, INTRO = 6500, PER_REST = 50;
+  const HOUR = 3600000, REST = 600000, TRIP = 7200, INTRO = 6500, DAY = 86400000;
+  const PLANS = [
+    { id: 'd1', name: '24 Hours', lock: DAY, per: 20, mult: '1x' },
+    { id: 'd7', name: '7 Days', lock: 7 * DAY, per: 35, mult: '1.75x' },
+    { id: 'd30', name: '30 Days', lock: 30 * DAY, per: 60, mult: '3x' }
+  ];
   let S = (() => { try { return JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { return null; } })();
-  let fast = S ? !!S.fast : true, pick = S ? S.pick : 0;
+  let fast = S ? !!S.fast : true, pick = S ? S.pick : 0, plan = S && S.plan != null ? S.plan : 1;
   const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} };
   const k = () => (fast ? 60 : 1);
 
@@ -820,6 +837,11 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
   document.querySelectorAll('.pk').forEach((b) => b.onclick = () => { if (S) return; pick = Number(b.dataset.i); paintPick(); });
   paintPick();
 
+  const perDay = (p) => Math.round(p.per * DAY / (HOUR + REST)).toLocaleString();
+  $('plans').innerHTML = PLANS.map((p, i) => '<button class="plan" data-i="' + i + '"><em>' + p.mult + '</em><b>' + p.name + '</b><small>Lock ' + p.name.toLowerCase() + '</small><small>About ' + perDay(p) + ' $STASH a day</small></button>').join('');
+  const paintPlan = () => document.querySelectorAll('.plan').forEach((b) => { b.setAttribute('aria-pressed', String(Number(b.dataset.i) === plan)); b.disabled = !!S; });
+  document.querySelectorAll('.plan').forEach((b) => b.onclick = () => { if (S) return; plan = Number(b.dataset.i); paintPlan(); });
+  paintPlan();
   const speedBtn = $('speedBtn');
   const paintSpeed = () => { speedBtn.textContent = fast ? 'Speed: fast test (1 hour = 1 minute)' : 'Speed: real time'; };
   speedBtn.onclick = () => {
@@ -828,11 +850,17 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
   };
   paintSpeed();
 
-  $('stakeBtn').onclick = () => { S = { at: Date.now(), pick: pick, fast: fast }; save(); ui(); toast('Gobz #' + picks[pick].id + ' is heading to the bank.'); };
-  $('unstakeBtn').onclick = () => { S = null; try { localStorage.removeItem(SKEY); } catch (e) {} ui(); toast('Test stake cleared.'); };
+  $('stakeBtn').onclick = () => { S = { at: Date.now(), pick: pick, fast: fast, plan: plan }; save(); ui(); toast('Gobz #' + picks[pick].id + ' is heading to the bank on the ' + PLANS[plan].name + ' plan.'); };
+  const clear = (m) => { S = null; try { localStorage.removeItem(SKEY); } catch (e) {} ui(); toast(m); };
+  $('unstakeBtn').onclick = () => { if (!S || !progress().unlocked) return; clear('Unstaked. ' + progress0.earned.toLocaleString() + ' $STASH stashed in this test.'); };
+  $('resetBtn').onclick = () => clear('Test stake cleared.');
+  let progress0 = { earned: 0 };
 
   function progress() {
-    const t = (Date.now() - S.at) * k();
+    const P = PLANS[S.plan != null ? S.plan : 1];
+    const raw = (Date.now() - S.at) * k();
+    const unlocked = raw >= P.lock;
+    const t = Math.min(raw, P.lock);
     const cyc = HOUR + REST;
     const n = Math.floor(t / cyc), inC = t - n * cyc;
     const rest = inC >= HOUR;
@@ -840,13 +868,16 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
     const restDone = n + (rest ? 0 : 0);
     let trips = 0;
     if (rest) trips = Math.min(tripsPerRest, Math.floor((inC - HOUR) / (TRIP * k())));
-    const earned = n * PER_REST + Math.round(PER_REST * trips / tripsPerRest);
-    return { t, n, inC, rest, earned, untilRest: rest ? 0 : HOUR - inC, untilWork: rest ? cyc - inC : 0, restDone };
+    const earned = n * P.per + Math.round(P.per * trips / tripsPerRest);
+    progress0 = { earned };
+    return { t, n, inC, rest: rest && !unlocked, earned, untilRest: rest ? 0 : HOUR - inC, untilWork: rest ? cyc - inC : 0, restDone, unlocked, untilUnlock: P.lock - raw, plan: P };
   }
-  const fmt = (ms) => { ms = Math.max(0, ms / k()); const s = Math.floor(ms / 1000), m = Math.floor(s / 60), h = Math.floor(m / 60); return (h ? h + ':' : '') + String(m % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  const fmt = (ms) => { ms = Math.max(0, ms / k()); const s = Math.floor(ms / 1000), m = Math.floor(s / 60), h = Math.floor(m / 60), d = Math.floor(h / 24); return (d ? d + 'd ' : '') + (h ? String(h % 24).padStart(2, '0') + ':' : '') + String(m % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
 
   function ui() {
-    $('stakeBtn').classList.toggle('hide', !!S); $('unstakeBtn').classList.toggle('hide', !S);
+    $('stakeBtn').classList.toggle('hide', !!S); $('unstakeBtn').classList.toggle('hide', !S); $('resetBtn').classList.toggle('hide', !S);
+    if (S) plan = S.plan != null ? S.plan : 1;
+    paintPlan();
     document.querySelectorAll('.pk').forEach((b) => b.disabled = !!S && Number(b.dataset.i) !== (S ? S.pick : -1));
     if (S) { pick = S.pick; paintPick(); $('vaultImg').src = picks[S.pick].src; $('vaultBox').classList.remove('empty'); $('vaultName').textContent = 'Gobz #' + picks[S.pick].id; }
     else { $('vaultBox').classList.add('empty'); $('vaultName').textContent = 'Empty'; $('vaultImg').removeAttribute('src'); }
@@ -905,13 +936,18 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
     const ff = [[30, 40], [60, 30], [140, 70], [70, 60]];
     ff.forEach(([x, y], i) => { if ((fr + i * 5) % 14 < 10) { c.fillStyle = '#d6ff78'; c.fillRect(Math.round(x + 3 * Math.sin((fr + i * 9) / 7)), Math.round(y + 2 * Math.cos((fr + i * 5) / 9)), 1, 1); } });
     if (S) {
-      $('sStatus').textContent = (Date.now() - S.at) < INTRO ? 'Walking to the bank' : (p.rest ? 'Bank break: stashing $STASH' : 'Locked in the vault');
-      $('sTimer').textContent = p.rest ? 'Back to work in ' + fmt(p.untilWork) : 'Next bank break in ' + fmt(p.untilRest);
+      $('sStatus').textContent = p.unlocked ? 'Plan finished. Ready to unstake' : (Date.now() - S.at) < INTRO ? 'Walking to the bank' : (p.rest ? 'Bank break: stashing $STASH' : 'Locked in the vault');
+      $('sTimer').textContent = p.unlocked ? 'No more breaks on this plan' : p.rest ? 'Back to work in ' + fmt(p.untilWork) : 'Next bank break in ' + fmt(p.untilRest);
+      $('sPlan').textContent = p.plan.name + ' (' + p.plan.mult + ')';
+      $('sLock').textContent = p.unlocked ? 'Unlocked' : 'in ' + fmt(p.untilUnlock);
+      $('unstakeBtn').disabled = !p.unlocked;
+      $('unstakeBtn').querySelector('span') ? 0 : ($('unstakeBtn').textContent = p.unlocked ? 'Unstake' : 'Unstake (locked)');
       $('sEarned').textContent = p.earned.toLocaleString();
       $('hudState').textContent = p.rest ? 'Bank on break' : 'Bank open';
       $('hudState').className = 'hud ' + (p.rest ? 'rest' : 'open');
     } else {
-      $('sStatus').textContent = 'No Gobz staked'; $('sTimer').textContent = 'Pick a Gobz and stake it to start'; $('sEarned').textContent = '0';
+      $('sStatus').textContent = 'No Gobz staked'; $('sTimer').textContent = 'Pick a plan and a Gobz to start'; $('sEarned').textContent = '0';
+      $('sPlan').textContent = PLANS[plan].name + ' (' + PLANS[plan].mult + ')'; $('sLock').textContent = '-';
       $('hudState').textContent = 'Test mode'; $('hudState').className = 'hud';
     }
     fr++;
