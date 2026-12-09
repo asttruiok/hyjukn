@@ -43,36 +43,33 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .navl{font-weight:700;font-size:15px;text-decoration:none}
 .navl:hover{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px}
 
-.hero{padding:56px 0 80px;background-color:var(--white);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;border-bottom:2px solid var(--swamp)}
-.col{max-width:680px;margin:0 auto}
-h1{font-family:"Pixelify Sans",monospace;font-size:clamp(52px,9vw,96px);line-height:.92;font-weight:700}
-h1 b{display:block;color:var(--white);text-shadow:4px 0 0 var(--swamp),-4px 0 0 var(--swamp),0 4px 0 var(--swamp),0 -4px 0 var(--swamp),4px 4px 0 var(--swamp),-4px -4px 0 var(--swamp),4px -4px 0 var(--swamp),-4px 4px 0 var(--swamp),9px 9px 0 var(--neon)}
-.lede{font-size:19px;color:var(--slate);margin:22px 0 34px;max-width:46ch}
-.lede strong{color:var(--swamp)}
-
-.clock{background:var(--swamp);color:var(--white);padding:26px 28px 24px;--px:10px}
-.clock .lb{font-size:15px;font-weight:600;color:#c9d6c2}
-.digits{display:flex;align-items:flex-start;gap:10px;margin:8px 0 4px}
+.hero{padding:34px 0 30px;background-color:var(--white);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px}
+.top2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:start}
+h1{font-family:"Pixelify Sans",monospace;font-size:clamp(34px,5vw,56px);line-height:1;font-weight:700;white-space:nowrap}
+.lede{font-size:16px;color:var(--slate);margin:10px 0 18px;max-width:50ch}
+.clock{background:var(--swamp);color:var(--white);padding:16px 20px;--px:8px}
+.crow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.clock .lb{font-size:13px;font-weight:600;color:#c9d6c2}
+.digits{display:flex;align-items:flex-start;gap:6px;margin-top:4px}
 .digits div{display:flex;flex-direction:column;align-items:center;min-width:0}
-.digits b{font-family:"Pixelify Sans",monospace;font-size:clamp(54px,11vw,92px);line-height:1;color:var(--neon);font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.digits small{font-size:13px;color:#93a38b;font-weight:600;margin-top:4px}
-.digits i{font-family:"Pixelify Sans",monospace;font-style:normal;font-size:clamp(44px,9vw,76px);line-height:1.1;color:#3e6b2c}
-.ends{font-size:14px;color:#93a38b}
-.ends b{color:#d6e2cf;font-weight:600}
-.meter{margin-top:22px;border-top:1px solid #2c4a25;padding-top:18px}
-.mrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
-.mrow span{font-size:15px;font-weight:600;color:#c9d6c2}
-.mrow b{font-family:"Pixelify Sans",monospace;font-size:30px;color:var(--neon);line-height:1}
-.bar{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;height:22px}
+.digits b{font-family:"Pixelify Sans",monospace;font-size:clamp(38px,5.5vw,54px);line-height:1;color:var(--neon);font-variant-numeric:tabular-nums}
+.digits small{font-size:11px;color:#93a38b;font-weight:600;margin-top:2px}
+.digits i{font-family:"Pixelify Sans",monospace;font-style:normal;font-size:clamp(32px,4.5vw,44px);line-height:1.1;color:#3e6b2c}
+.ends{font-size:12px;color:#93a38b;text-align:right;display:flex;flex-direction:column}
+.ends b{color:#d6e2cf;font-weight:600;font-size:13px}
+.meter{margin-top:12px;border-top:1px solid #2c4a25;padding-top:10px}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.mrow span{font-size:13px;font-weight:600;color:#c9d6c2}
+.mrow b{font-family:"Pixelify Sans",monospace;font-size:22px;color:var(--neon);line-height:1}
+.bar{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;height:14px}
 .bar i{background:#22401c}
 .bar i.on{background:var(--neon)}
 .bar i.hd{background:var(--neon);animation:hd 1s steps(2) infinite}
 @keyframes hd{50%{background:#5d8f22}}
-
-.check{margin-top:20px;background:var(--white);border:2px solid var(--swamp);padding:26px 28px}
-.check h2{font-family:"Pixelify Sans",monospace;font-size:30px;line-height:1.1}
+.check{background:var(--white);border:2px solid var(--swamp);padding:20px 22px}
+.check h2{font-family:"Pixelify Sans",monospace;font-size:26px;line-height:1.1}
 .check>p{color:var(--slate);font-size:15px;margin-top:4px}
-.frm{display:flex;gap:10px;margin-top:18px}
+.frm{display:flex;gap:10px;margin-top:14px}
 .frm input{flex:1;min-width:0;border:2px solid var(--swamp);padding:14px;font:600 15px Figtree,sans-serif;background:var(--white);outline:none;color:var(--swamp)}
 .frm input:focus{box-shadow:0 0 0 4px #e3ffb0}
 .res{margin-top:20px}
@@ -100,21 +97,13 @@ h1 b{display:block;color:var(--white);text-shadow:4px 0 0 var(--swamp),-4px 0 0 
 .done-box p{font-size:15px;margin-top:6px}
 .done-box a{font-weight:700}
 
-.crews{padding:88px 0 96px}
-.crews h2{font-family:"Pixelify Sans",monospace;font-size:clamp(36px,5vw,56px);line-height:1;font-weight:700}
-.crews .intro{color:var(--slate);font-size:18px;max-width:52ch;margin-top:14px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
-.card{position:relative;overflow:hidden;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;border:2px solid var(--swamp);background:var(--white);padding:14px 16px;min-height:112px}
-.card .logo{width:56px;height:56px;display:block;border:2px solid var(--swamp);object-fit:cover;align-self:end;margin-bottom:2px}
-.info{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding-top:30px}
-.nm{display:inline-block;max-width:calc(100% - 66px);font-family:"Pixelify Sans",monospace;font-weight:700;font-size:18px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform-origin:50% 100%}
-.hx{position:relative;z-index:3;margin-top:4px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--slate);text-decoration:none;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hx svg{width:13px;height:13px;flex:none}
-.hx:hover{color:var(--swamp);text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:2px}
-.play{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;image-rendering:pixelated}
-.card.mine{background:var(--mist);box-shadow:inset 0 0 0 2px var(--neon)}
-
-footer{background:var(--swamp);color:#d6e2cf;padding:44px 0}
+.rail{border-top:2px solid var(--swamp);background:var(--mist);padding:18px 0 0;overflow:hidden}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rhead h2{font-family:"Pixelify Sans",monospace;font-size:24px;line-height:1.1}
+.rhead p{font-size:14px;color:var(--slate)}
+#train{display:block;width:100%;height:196px;margin-top:4px;image-rendering:pixelated}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{background:var(--swamp);color:#d6e2cf;padding:28px 0}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 footer .brand{color:var(--white)}
 footer nav{display:flex;gap:10px}
@@ -129,8 +118,8 @@ footer small{color:#93a38b;font-size:14px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--swamp);color:var(--white);padding:14px 18px;font-weight:600;font-size:15px;z-index:90;max-width:min(560px,92vw);transition:transform .25s steps(4);border-left:8px solid var(--neon);visibility:hidden}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 .toast.err{border-left-color:var(--warn)}
-@media (max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){body{font-size:16px}.hero{padding:34px 0 60px}.grid{grid-template-columns:1fr}.frm{flex-direction:column}.frm .pb{width:100%}.check,.clock{padding:22px 18px}.digits{gap:6px}.navl.hide{display:none}.crews{padding:64px 0 72px}.done-box{flex-direction:column;align-items:flex-start}}
+@media (max-width:900px){.top2{grid-template-columns:1fr}}
+@media (max-width:640px){body{font-size:16px}.hero{padding:24px 0 24px}h1{font-size:clamp(30px,9vw,40px)}.frm .pb{padding:14px 16px}.check{padding:18px 16px}.clock{padding:14px 16px}.navl.hide{display:none}.done-box{flex-direction:column;align-items:flex-start}.ends{text-align:left}}
 @media (prefers-reduced-motion:reduce){.bar i.hd{animation:none}.pb,.toast{transition:none}}
 </style>
 </head>
@@ -148,24 +137,28 @@ footer small{color:#93a38b;font-size:14px}
 
 <main>
 <section class="hero">
-  <div class="wrap col">
-    <h1>Holder<b>GTD</b></h1>
-    <p class="lede">Hold an NFT from one of the <strong>Robinhood Chain communities</strong> below? Your wallet can claim one guaranteed spot for the GobzPunks mint. Claim it before the timer runs out.</p>
-
-    <div class="clock clip" role="timer" aria-live="off">
-      <div class="lb" id="clockLb">Claim window closes in</div>
-      <div class="digits" aria-hidden="true">
-        <div><b id="dH">48</b><small>hours</small></div><i>:</i>
-        <div><b id="dM">00</b><small>min</small></div><i>:</i>
-        <div><b id="dS">00</b><small>sec</small></div>
-      </div>
-      <div class="ends">Ends <b id="endTxt"></b></div>
-      <div class="meter">
-        <div class="mrow"><span>GTD spots claimed</span><b id="pct">0%</b></div>
-        <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="GTD spots claimed"></div>
+  <div class="wrap top2">
+    <div class="lcol">
+      <h1>Top Holder GTD</h1>
+      <p class="lede">Hold one of the collections on the train below? Claim one guaranteed GobzPunks mint spot before time runs out.</p>
+      <div class="clock clip" role="timer" aria-live="off">
+        <div class="crow">
+          <div>
+            <div class="lb" id="clockLb">Claim window closes in</div>
+            <div class="digits" aria-hidden="true">
+              <div><b id="dH">48</b><small>hours</small></div><i>:</i>
+              <div><b id="dM">00</b><small>min</small></div><i>:</i>
+              <div><b id="dS">00</b><small>sec</small></div>
+            </div>
+          </div>
+          <div class="ends">Ends<b id="endTxt"></b></div>
+        </div>
+        <div class="meter">
+          <div class="mrow"><span>GTD spots claimed</span><b id="pct">0%</b></div>
+          <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="GTD spots claimed"></div>
+        </div>
       </div>
     </div>
-
     <div class="check" id="checker">
       <h2>Check your wallet</h2>
       <p>Paste the wallet that holds your NFT. One GTD spot per wallet.</p>
@@ -178,12 +171,13 @@ footer small{color:#93a38b;font-size:14px}
   </div>
 </section>
 
-<section class="crews">
-  <div class="wrap">
+<section class="rail">
+  <div class="wrap rhead">
     <h2>Communities with GTD</h2>
-    <p class="intro">Holders of these Robinhood Chain collections can claim. Follow them on X and tag them when you post.</p>
-    <div class="grid" id="grid"></div>
+    <p>Tap a wagon to open its X page.</p>
   </div>
+  <canvas id="train" aria-hidden="true"></canvas>
+  <ul class="sr" id="crewList"></ul>
 </section>
 </main>
 
@@ -255,111 +249,219 @@ function blit(x, sp, left, top, pal, flip) {
 }
 function put(x, sp, cx, foot, pal, flip) { blit(x, sp, Math.round(cx - sp.w / 2), Math.round(foot - sp.h), pal, flip); }
 
-const U = 2;
-const cards = [];
+const U = 2, TH = 98, WAG = 84, GAP = 6, LOCO = 74, SPEED = 0.03;
+const GOLD = { o: '#5a3b0c', d: '#b8780f', m: '#e9a21c', l: '#ffd35a', h: '#fff2b0' };
+const BODY = [['#2f5a1c', '#3f7426', '#1f3d13'], ['#6b3a2a', '#86503a', '#4a271c'], ['#24405e', '#335a80', '#172b40']];
 const rand = (a, b) => a + Math.random() * (b - a);
-function buildGrid() {
-  const g = $('grid');
-  DATA.cols.forEach((c, i) => {
-    const el = document.createElement('article');
-    el.className = 'card';
-    el.innerHTML = '<img class="logo" src="' + c.logo + '" alt="' + esc(c.name) + ' logo" width="56" height="56" loading="lazy">' +
-      '<div class="info"><div class="nm">' + esc(c.name) + '</div>' +
-      '<a class="hx" href="https://x.com/' + c.x + '" target="_blank" rel="noopener">' + I_X + '<span>@' + esc(c.x) + '</span></a></div>' +
-      '<canvas class="play" aria-hidden="true"></canvas>';
-    g.appendChild(el);
-    const cv = el.querySelector('canvas');
-    const card = { el, cv, ctx: cv.getContext('2d'), nm: el.querySelector('.nm'), pal: [palette(i, 0), palette(i, 1)], on: true, ph: 'rest', t0: performance.now(), dur: rand(600, 2200) + i * 240, g: [{}, {}], push: 0 };
-    cards.push(card);
-  });
-  const fit = () => cards.forEach((c) => { c.cv.width = Math.ceil(c.el.clientWidth / U); c.cv.height = Math.ceil(c.el.clientHeight / U); });
-  fit();
-  if ('ResizeObserver' in window) new ResizeObserver(fit).observe($('grid')); else addEventListener('resize', fit);
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { const c = cards.find((k) => k.el === e.target); if (c) c.on = e.isIntersecting; }));
-    cards.forEach((c) => { c.on = false; io.observe(c.el); });
+const T = { cv: null, ctx: null, w: 0, dpr: 1, x0: 0, last: 0, hover: false, held: [], wag: [], smoke: [], parts: [], coin: null, ready: false };
+
+function seeded(n) { let x = n * 9301 + 49297; return () => { x = (x * 9301 + 49297) % 233280; return x / 233280; }; }
+function mound(x) { const t = (x - 4) / 72; return Math.round(3 + 6 * Math.sin(Math.PI * Math.min(1, Math.max(0, t)))); }
+function wagonArt(i) {
+  const c = document.createElement('canvas'); c.width = WAG; c.height = TH;
+  const x = c.getContext('2d'), col = BODY[i % 3], r = seeded(i + 3);
+  const px = (cx, cy, w, h, f) => { x.fillStyle = f; x.fillRect(cx, cy, w, h); };
+  for (let gx = 4; gx < 80; gx++) {
+    const top = 65 - mound(gx);
+    px(gx, top, 1, 66 - top, GOLD.m);
+    px(gx, top, 1, 1, GOLD.o);
+    px(gx, top + 1, 1, 1, GOLD.l);
+    for (let gy = top + 2; gy < 66; gy++) { const v = r(); if (v < 0.12) px(gx, gy, 1, 1, GOLD.d); else if (v < 0.2) px(gx, gy, 1, 1, GOLD.l); }
   }
+  px(2, 64, 80, 18, '#141014');
+  px(3, 65, 78, 16, col[0]);
+  px(3, 65, 78, 2, col[1]);
+  px(3, 79, 78, 2, col[2]);
+  for (let k = 0; k < 7; k++) { px(9 + k * 11, 67, 1, 12, col[2]); px(8 + k * 11, 68, 1, 1, '#c9d6c2'); px(8 + k * 11, 77, 1, 1, '#c9d6c2'); }
+  px(8, 82, 68, 3, '#141014');
+  px(0, 77, 3, 2, '#141014'); px(81, 77, 3, 2, '#141014');
+  return c;
 }
-function metrics(c) {
-  const n = c.nm, L = n.offsetLeft / U, T = n.offsetTop / U, W = n.offsetWidth / U, H = n.offsetHeight / U;
-  return { L, W, R: L + W, top: T + 1.5, ground: T + H - 1.5 };
+function goldFront(i) {
+  const c = document.createElement('canvas'); c.width = WAG; c.height = TH;
+  const x = c.getContext('2d'), r = seeded(i + 11);
+  for (let gx = 4; gx < 80; gx++) {
+    const top = 60 + (gx % 7 === 0 ? 1 : 0);
+    x.fillStyle = GOLD.m; x.fillRect(gx, top, 1, 5);
+    x.fillStyle = GOLD.l; x.fillRect(gx, top, 1, 1);
+    for (let gy = top + 1; gy < 65; gy++) { const v = r(); if (v < 0.14) { x.fillStyle = GOLD.d; x.fillRect(gx, gy, 1, 1); } else if (v < 0.22) { x.fillStyle = GOLD.h; x.fillRect(gx, gy, 1, 1); } }
+  }
+  return c;
 }
-function restSpots(m) { return [{ x: m.R + 9, y: m.ground }, { x: m.R + 24, y: m.ground }]; }
-function go(c, ph, now, dur) { c.ph = ph; c.t0 = now; c.dur = dur; }
-function nameFx(c, dy) {
-  const s = 1 - dy * 0.016;
-  c.nm.style.transform = dy ? 'translateY(' + dy.toFixed(1) + 'px) scaleY(' + s.toFixed(3) + ')' : '';
+function coinSprite(n) {
+  const c = document.createElement('canvas'); c.width = c.height = n;
+  const x = c.getContext('2d');
+  x.fillStyle = GOLD.o; x.beginPath(); x.arc(n / 2, n / 2, n / 2, 0, 7); x.fill();
+  x.fillStyle = GOLD.l; x.beginPath(); x.arc(n / 2, n / 2, n / 2 - 1, 0, 7); x.fill();
+  x.fillStyle = GOLD.m; x.fillRect(Math.floor(n / 2) - 1, 2, 2, n - 4);
+  return c;
 }
-const HOP = 520, BOUNCE = 380, BOUNCES = 3, FLY = 1300, AWAY = 700, DROP = 520, LAND = 170;
-function step(c, now) {
-  const m = metrics(c), rs = restSpots(m), t = now - c.t0, x = c.ctx;
-  const tg = [{ x: m.L + m.W * 0.28, y: m.top }, { x: m.L + m.W * 0.7, y: m.top }];
-  x.clearRect(0, 0, c.cv.width, c.cv.height);
-  if (c.ph === 'rest') {
-    nameFx(c, 0);
-    rs.forEach((r, i) => {
-      const k = (now + i * 350 + c.dur) % 700;
-      put(x, k < 120 ? SP.crouch : SP.stand, r.x, r.y - (k > 120 && k < 260 ? 2 : 0), c.pal[i], (Math.floor((now + i * 900) / 1400) % 2) === 1);
+function wheel(x, cx, cy, rr, ang) {
+  for (let yy = -rr; yy <= rr; yy++) for (let xx = -rr; xx <= rr; xx++) {
+    const d = Math.sqrt(xx * xx + yy * yy);
+    if (d > rr + 0.4) continue;
+    x.fillStyle = d > rr - 0.8 ? '#141014' : d > rr - 1.8 ? '#5b6570' : '#8d98a3';
+    x.fillRect(cx + xx, cy + yy, 1, 1);
+  }
+  x.fillStyle = '#3a4048';
+  for (let k = 0; k < 2; k++) {
+    const a = ang + k * Math.PI / 2;
+    for (let t = -rr + 2; t <= rr - 2; t++) x.fillRect(cx + Math.round(Math.cos(a) * t), cy + Math.round(Math.sin(a) * t), 1, 1);
+  }
+  x.fillStyle = '#141014'; x.fillRect(cx, cy, 1, 1);
+}
+function locoArt() {
+  const c = document.createElement('canvas'); c.width = LOCO; c.height = TH;
+  const x = c.getContext('2d');
+  const px = (a, b, w, h, f) => { x.fillStyle = f; x.fillRect(a, b, w, h); };
+  px(12, 40, 9, 22, '#141014'); px(13, 41, 7, 21, '#2a2f36'); px(11, 38, 11, 3, '#141014'); px(12, 39, 9, 1, '#5b6570');
+  px(30, 50, 9, 8, '#141014'); px(31, 51, 7, 7, '#c6ff1a');
+  px(6, 56, 50, 24, '#141014'); px(7, 57, 48, 22, '#2f5a1c'); px(7, 57, 48, 3, '#4f8a2e'); px(7, 75, 48, 4, '#1f3d13');
+  for (const bx of [18, 34]) { px(bx, 57, 2, 22, '#c6ff1a'); }
+  px(3, 60, 4, 6, '#141014'); px(4, 61, 2, 4, '#ffe08a');
+  px(52, 42, 20, 40, '#141014'); px(53, 46, 18, 35, '#11240e'); px(50, 40, 24, 4, '#141014'); px(51, 41, 22, 2, '#3f7426');
+  px(56, 50, 12, 11, '#141014'); px(57, 51, 10, 9, '#cfe6ff');
+  px(2, 80, 70, 3, '#141014');
+  for (let k = 0; k < 6; k++) px(k, 76 + k, 8 - k, 1, '#141014');
+  px(0, 82, 8, 3, '#141014'); px(1, 81, 6, 1, '#8d98a3');
+  return c;
+}
+
+function trainSetup() {
+  const cv = $('train'); if (!cv) return;
+  T.cv = cv; T.ctx = cv.getContext('2d');
+  T.coin = coinSprite(7); T.loco = locoArt();
+  T.driver = { o: '#141014', S: DRESS.skins['Lime'].S, D: DRESS.skins['Lime'].B, H: '#2a2230', W: '#fafaf6', P: '#181214', M: '#6b2a2e', T: '#e8463c', L: '#4a5878', K: '#22191e' };
+  DATA.cols.forEach((c, i) => {
+    const w = { i, art: wagonArt(i), front: goldFront(i), pal: [palette(i, 0), palette(i, 1)], ph: 'rest', t0: 0, dur: rand(500, 2600) + i * 180, sink: 0, logo: null, nameW: 0 };
+    const im = new Image();
+    im.onload = () => { const o = document.createElement('canvas'); o.width = o.height = 20; const ox = o.getContext('2d'); ox.imageSmoothingQuality = 'high'; ox.drawImage(im, 0, 0, 20, 20); w.logo = o; };
+    im.src = c.logo;
+    T.wag.push(w);
+  });
+  const fit = () => {
+    T.dpr = Math.min(2, window.devicePixelRatio || 1);
+    T.w = Math.ceil(cv.clientWidth / U);
+    cv.width = Math.round(cv.clientWidth * T.dpr); cv.height = Math.round(TH * U * T.dpr);
+  };
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(cv); else addEventListener('resize', fit);
+  T.x0 = Math.min(40, T.w * 0.05);
+  const hit = (e) => {
+    const r = cv.getBoundingClientRect(), ux = (e.clientX - r.left) / U, uy = (e.clientY - r.top) / U;
+    if (uy < 20) return -1;
+    const k = Math.floor((ux - Math.round(T.x0) - LOCO - GAP) / (WAG + GAP));
+    return k >= 0 && k < T.wag.length ? k : -1;
+  };
+  cv.addEventListener('mousemove', (e) => { const k = hit(e); cv.style.cursor = k >= 0 ? 'pointer' : 'default'; T.hover = k >= 0; });
+  cv.addEventListener('mouseleave', () => { T.hover = false; });
+  cv.addEventListener('click', (e) => { const k = hit(e); if (k >= 0) window.open('https://x.com/' + DATA.cols[k].x, '_blank', 'noopener'); });
+  document.fonts && document.fonts.load('700 12px "Pixelify Sans"').then(() => { T.wag.forEach((w) => { w.nameW = 0; }); });
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { T.on = es[0].isIntersecting; }).observe(cv); else T.on = true;
+  T.ready = true;
+}
+function crewList() { const ul = $('crewList'); if (ul) ul.innerHTML = DATA.cols.map((c) => '<li><a href="https://x.com/' + c.x + '" target="_blank" rel="noopener">' + esc(c.name) + ' on X</a></li>').join(''); }
+function setHeld(h) { T.held = h || []; }
+
+function wagonStep(w, wx, now, x) {
+  const t = now - w.t0, sx = wx + 42;
+  const restY = (gx) => 65 - mound(gx - wx);
+  const rs = [{ x: sx - 32, y: restY(sx - 32) }, { x: sx + 32, y: restY(sx + 32) }];
+  const top = 30 + w.sink;
+  const tg = [{ x: sx - 5, y: top }, { x: sx + 5, y: top }];
+  const g = [];
+  if (w.ph === 'rest') {
+    w.sink = Math.max(0, w.sink - 0.04);
+    rs.forEach((r, i) => { const k = (now + i * 350 + w.dur) % 700; g.push([k < 120 ? SP.crouch : SP.stand, r.x, r.y - (k > 120 && k < 260 ? 2 : 0), i === 1, i]); });
+    if (t > w.dur) { w.ph = 'hop'; w.t0 = now; }
+  } else if (w.ph === 'hop') {
+    const a = Math.min(1, t / 520);
+    rs.forEach((r, i) => g.push([a > 0.92 ? SP.crouch : SP.jump, r.x + (tg[i].x - r.x) * a, r.y + (tg[i].y - r.y) * a - 14 * Math.sin(Math.PI * a), i === 1, i]));
+    if (a >= 1) { w.ph = 'stomp'; w.t0 = now; w.hits = 0; }
+  } else if (w.ph === 'stomp') {
+    const b = Math.min(2, Math.floor(t / 400)), a = (t - b * 400) / 400, land = a < 0.18 || a > 0.86;
+    if (b + 1 > w.hits && a > 0.86) { w.hits = b + 1; w.sink = Math.min(9, w.hits * 3); splash(sx, 60); }
+    tg.forEach((p, i) => g.push([land ? SP.crouch : SP.jump, p.x, 30 + w.sink - (land ? 0 : 9 * Math.sin(Math.PI * (a - 0.18) / 0.68)), i === 0, i]));
+    if (t > 1200) { w.ph = 'pop'; w.t0 = now; w.from = w.sink; }
+  } else if (w.ph === 'pop') {
+    const a = Math.min(1, t / 900);
+    w.sink = t < 90 ? w.from * (1 - t / 90) - 4 * (t / 90) : -4 * Math.exp(-(t - 90) / 140) * Math.cos((t - 90) / 30);
+    tg.forEach((p, i) => {
+      const r = rs[i], e = a;
+      g.push([SP.spin[Math.floor(t / 80 + i * 2) % 4], p.x + (r.x - p.x) * e, (30 + w.from) + (r.y - 30 - w.from) * e - 26 * Math.sin(Math.PI * e), false, i]);
     });
-    if (t > c.dur) go(c, 'rise', now, 200);
-  } else if (c.ph === 'rise') {
-    rs.forEach((r, i) => put(x, SP.crouch, r.x, r.y, c.pal[i], true));
-    if (t > c.dur) go(c, 'hop', now, HOP);
-  } else if (c.ph === 'hop') {
-    const a = Math.min(1, t / HOP);
-    rs.forEach((r, i) => {
-      const gx = r.x + (tg[i].x - r.x) * a, gy = r.y + (tg[i].y - r.y) * a - 16 * Math.sin(Math.PI * a);
-      put(x, a > 0.92 ? SP.crouch : SP.jump, gx, gy, c.pal[i], true);
-    });
-    if (t > HOP) { c.push = 0; go(c, 'stomp', now, BOUNCE * BOUNCES); }
-  } else if (c.ph === 'stomp') {
-    const b = Math.min(BOUNCES - 1, Math.floor(t / BOUNCE)), a = (t - b * BOUNCE) / BOUNCE;
-    const land = a < 0.18 || a > 0.86;
-    const pushPx = Math.min(7, (b + (a > 0.86 ? 1 : 0)) * 2.4 + (a < 0.18 ? 2.4 * (1 - a / 0.18) * 0.6 : 0));
-    c.push = pushPx;
-    nameFx(c, pushPx);
-    tg.forEach((g, i) => {
-      const hop = land ? 0 : 9 * Math.sin(Math.PI * (a - 0.18) / 0.68);
-      put(x, land ? SP.crouch : SP.jump, g.x, g.y + pushPx / U - hop, c.pal[i], i === 0);
-    });
-    if (t > c.dur) {
-      c.g = tg.map((g, i) => ({ x: g.x, y: g.y + c.push / U, vx: (i ? 1 : -1) * rand(0.035, 0.06), vy: -rand(0.36, 0.42) }));
-      go(c, 'fly', now, FLY);
-    }
-  } else if (c.ph === 'fly') {
-    let dy;
-    if (t < 70) dy = c.push + (-14 - c.push) * (t / 70);
-    else dy = -14 * Math.exp(-(t - 70) / 170) * Math.cos((t - 70) / 36);
-    nameFx(c, Math.abs(dy) < 0.2 && t > 400 ? 0 : dy);
-    c.g.forEach((g, i) => {
-      const tt = Math.max(0, t - 40);
-      const gx = g.x + g.vx * tt, gy = g.y + g.vy * tt + 0.00045 * tt * tt;
-      if (t > 40) put(x, SP.spin[Math.floor(tt / 80 + i * 2) % 4], gx, gy, c.pal[i], false);
-      else put(x, SP.crouch, g.x, g.y, c.pal[i], i === 0);
-    });
-    if (t > FLY) { nameFx(c, 0); go(c, 'away', now, AWAY); }
-  } else if (c.ph === 'away') {
-    if (t > AWAY) go(c, 'drop', now, DROP);
-  } else if (c.ph === 'drop') {
-    rs.forEach((r, i) => {
-      const a = Math.min(1, Math.max(0, (t - i * 140) / (DROP - 140)));
-      if (a > 0) put(x, SP.jump, r.x, -2 + (r.y + 2) * a * a, c.pal[i], false);
-    });
-    if (t > DROP) go(c, 'land', now, LAND);
-  } else if (c.ph === 'land') {
-    rs.forEach((r, i) => put(x, SP.crouch, r.x, r.y, c.pal[i], false));
-    if (t > LAND) go(c, 'rest', now, rand(1400, 2800));
+    if (a >= 1) { w.sink = 0; w.ph = 'land'; w.t0 = now; }
+  } else if (w.ph === 'land') {
+    rs.forEach((r, i) => g.push([SP.crouch, r.x, r.y, i === 1, i]));
+    if (t > 180) { w.ph = 'rest'; w.t0 = now; w.dur = rand(1400, 3200); }
+  }
+  return g;
+}
+function splash(cx, cy) {
+  for (let k = 0; k < 3; k++) T.parts.push({ x: cx + rand(-8, 8), y: cy, vx: rand(-0.03, 0.03), vy: -rand(0.07, 0.1), t: 0, wx: Math.round(T.x0) });
+}
+function drawSign(x, w, wx, held) {
+  const sx = wx + 42, top = 30 + Math.round(w.sink);
+  if (held) { x.fillStyle = '#c6ff1a'; x.fillRect(sx - 13, top - 3, 26, 26); }
+  x.fillStyle = '#141014'; x.fillRect(sx - 11, top - 1, 22, 22);
+  if (w.logo) x.drawImage(w.logo, sx - 10, top, 20, 20); else { x.fillStyle = '#5d6b57'; x.fillRect(sx - 10, top, 20, 20); }
+  x.font = '700 6px "Pixelify Sans", monospace';
+  const name = DATA.cols[w.i].name;
+  if (!w.nameW) w.nameW = Math.ceil(x.measureText(name).width);
+  const pw = w.nameW + 6, py = top + 22;
+  x.fillStyle = '#141014'; x.fillRect(Math.round(sx - pw / 2) - 1, py - 1, pw + 2, 10);
+  x.fillStyle = '#11240e'; x.fillRect(Math.round(sx - pw / 2), py, pw, 8);
+  x.fillStyle = '#c6ff1a'; x.textBaseline = 'middle'; x.textAlign = 'center';
+  x.fillText(name, sx, py + 4.3);
+}
+function trainFrame(now) {
+  if (!T.ready) return;
+  const dt = Math.min(60, now - (T.last || now)); T.last = now;
+  if (!T.on) return;
+  if (!T.hover && !still) T.x0 -= SPEED * dt;
+  const LEN = LOCO + GAP + T.wag.length * (WAG + GAP);
+  if (T.x0 < -LEN) T.x0 = T.w + 10;
+  const x = T.ctx, X0 = Math.round(T.x0);
+  x.setTransform(T.dpr * U, 0, 0, T.dpr * U, 0, 0);
+  x.imageSmoothingEnabled = false;
+  x.clearRect(0, 0, T.w + 2, TH);
+  for (let gx = 0; gx < T.w + 2; gx++) { x.fillStyle = (gx * 7 % 5) < 2 ? '#b9c4ad' : '#d3dccb'; x.fillRect(gx, 92, 1, 4); }
+  for (let gx = ((X0 % 1) + 0); gx < T.w + 8; gx += 8) { x.fillStyle = '#6b4a2a'; x.fillRect(gx, 90, 5, 3); x.fillStyle = '#4a321c'; x.fillRect(gx, 92, 5, 1); }
+  x.fillStyle = '#5b6570'; x.fillRect(0, 88, T.w + 2, 2); x.fillStyle = '#c9d1d8'; x.fillRect(0, 88, T.w + 2, 1);
+  const ang = -T.x0 / 4;
+  if (X0 < T.w && X0 + LOCO > 0) {
+    if (Math.random() < 0.06) T.smoke.push({ x: X0 + 16, y: 36, r: 2, t: 0 });
+    x.drawImage(T.loco, X0, 0);
+    put(x, { w: STAND[0].length, h: 11, px: grid(HEAD).px }, X0 + 62, 61, T.driver, true);
+    for (const cx of [20, 36]) wheel(x, X0 + cx, 83, 6, ang * 0.7);
+    wheel(x, X0 + 56, 85, 4, ang);
+  }
+  T.smoke = T.smoke.filter((p) => { p.t += dt; return p.t < 1600; });
+  for (const p of T.smoke) {
+    const k = p.t / 1600, r = Math.round(2 + k * 4), cy = Math.round(p.y - k * 30), cx = Math.round(p.x + k * 10);
+    x.fillStyle = k < 0.5 ? '#e7ece2' : '#f3f6ef';
+    x.fillRect(cx - r, cy - r + 1, r * 2, r * 2 - 2); x.fillRect(cx - r + 1, cy - r, r * 2 - 2, r * 2);
+    p.x -= 0;
+  }
+  T.wag.forEach((w, i) => {
+    const wx = X0 + LOCO + GAP + i * (WAG + GAP);
+    if (wx > T.w + 2 || wx + WAG < -2) return;
+    x.drawImage(w.art, wx, 0);
+    drawSign(x, w, wx, T.held.includes(i));
+    x.drawImage(w.front, wx, 0);
+    for (const cx of [12, 22, 62, 72]) wheel(x, wx + cx, 85, 4, ang);
+    x.font = '700 5px Figtree, sans-serif'; x.fillStyle = '#e9f5df'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('@' + DATA.cols[w.i].x, wx + 42, 73.5);
+    for (const [sp, gx, gy, fl, k] of wagonStep(w, wx, now, x)) put(x, sp, gx, gy, w.pal[k], fl);
+  });
+  T.parts = T.parts.filter((p) => { p.t += dt; return p.t < 1100 && !(p.t > 300 && p.y + p.vy * p.t + 0.00018 * p.t * p.t > 60); });
+  for (const p of T.parts) {
+    const dx = X0 - p.wx, px = p.x + dx + p.vx * p.t, py = p.y + p.vy * p.t + 0.00018 * p.t * p.t;
+    x.drawImage(T.coin, Math.round(px) - 3, Math.round(py) - 3, 7, 7);
   }
 }
 const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-function loop(now) {
-  for (const c of cards) {
-    if (!c.on) continue;
-    if (still) { c.ph = 'rest'; c.dur = Infinity; c.t0 = now; }
-    step(c, now);
-  }
-  requestAnimationFrame(loop);
-}
+function loop(now) { trainFrame(now); requestAnimationFrame(loop); }
 
 const pad = (n) => String(n).padStart(2, '0');
 let claims = 0;
@@ -395,7 +497,6 @@ function postText(held) {
   return 'Just claimed my GTD spot for @' + HANDLE + ' as a ' + names + ' holder.\n\n' + names + ' fam, check your wallet and claim yours before the timer runs out:\n' + PAGE + '\n\n' + tags;
 }
 function chips(held) { return '<div class="held">' + held.map((i) => '<span><img src="' + DATA.cols[i].logo + '" alt="">' + esc(DATA.cols[i].name) + '</span>').join('') + '</div>'; }
-function markCards(held) { cards.forEach((c, i) => c.el.classList.toggle('mine', held.includes(i))); }
 
 function parseLink(u) {
   const m = String(u || '').trim().match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status(?:es)?\/(\d{6,25})(?:[\/?#].*)?$/i);
@@ -445,7 +546,7 @@ $('cForm').addEventListener('submit', async (e) => {
   const w = $('wIn').value.trim().toLowerCase();
   if (!/^0x[0-9a-f]{40}$/.test(w)) { toast('Enter a valid wallet address.', true); return; }
   const held = HOLD.get(w);
-  markCards(held || []);
+  setHeld(held || []);
   if (!held) { $('res').innerHTML = '<div class="msg no"><h3>This wallet is not on the GTD list</h3><p>Only holders of the communities below can claim a GTD spot. You can still join the public whitelist.</p><p style="margin-top:10px"><a href="/whitelist"><b>Join the whitelist</b></a></p></div>'; return; }
   if (Date.now() > END) { closeWindow(); return; }
   const saved = store('claimed_' + w);
@@ -458,7 +559,7 @@ $('cForm').addEventListener('submit', async (e) => {
 });
 
 $('endTxt').textContent = new Date(END).toLocaleString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) + ' UTC';
-cells(); buildGrid(); tick(); setInterval(tick, 1000); stats(); setInterval(stats, 45000);
+cells(); trainSetup(); crewList(); tick(); setInterval(tick, 1000); stats(); setInterval(stats, 45000);
 requestAnimationFrame(loop);
 
 </script>
