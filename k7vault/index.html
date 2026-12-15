@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Bank desk</title>
+<script src="/ethers.js"></script>
+<style>
+:root{--white:#fff;--mist:#f1f7ea;--neon:#c6ff1a;--lime:#9be000;--swamp:#11240e;--slate:#5d6b57;--warn:#d93a3a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--mist);color:var(--swamp);font-size:16px;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:34px;line-height:1.1;margin-bottom:6px}
+.sub{color:var(--slate);margin-bottom:22px}
+.card{background:var(--white);border:2px solid var(--swamp);padding:18px;margin-bottom:18px;box-shadow:6px 6px 0 var(--swamp)}
+.card h2{font-size:20px;margin-bottom:10px}
+.card p{font-size:14px;color:var(--slate);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.stat{border:2px solid var(--swamp);background:var(--mist);padding:10px}
+.stat small{display:block;font-size:12px;font-weight:700;color:var(--slate)}
+.stat b{font-size:18px;word-break:break-all}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input{width:100%;height:48px;border:2px solid var(--swamp);padding:0 12px;font-size:16px;background:var(--white);min-width:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{height:50px;padding:0 20px;border:2px solid var(--swamp);background:var(--swamp);color:var(--neon);font-weight:800;font-size:15px;cursor:pointer;margin-top:12px}
+button.line{background:var(--white);color:var(--swamp)}
+button.red{background:var(--warn);border-color:var(--warn);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+.msg{margin-top:10px;font-weight:700;font-size:14px;word-break:break-word;min-height:20px}
+.msg.err{color:var(--warn)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.who{font-weight:700;word-break:break-all}
+.lock{display:none}
+body.ok .lock{display:block}
+body.ok .gate{display:none}
+.gate{font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><h1>Bank desk</h1><div class="sub">Owner controls for the Gobz staking bank.</div></div><div><button id="conn">Connect owner wallet</button><div class="who" id="who"></div></div></div>
+  <div class="card"><h2>Bank status</h2>
+    <div class="grid">
+      <div class="stat"><small>Pool balance</small><b id="sBal">-</b></div>
+      <div class="stat"><small>Promised to stakers</small><b id="sRes">-</b></div>
+      <div class="stat"><small>Free</small><b id="sFree">-</b></div>
+      <div class="stat"><small>Staked 24h / 7d / 30d</small><b id="sCnt">-</b></div>
+      <div class="stat"><small>Reward now (per Gobz)</small><b id="sRates">-</b></div>
+      <div class="stat"><small>Opens</small><b id="sOpen">-</b></div>
+      <div class="stat"><small>State</small><b id="sState">-</b></div>
+      <div class="stat"><small>Reward asset</small><b id="sAsset">-</b></div>
+    </div>
+  </div>
+  <p class="gate" id="gate">Connect the owner wallet to use the controls.</p>
+  <div class="lock">
+    <div class="card"><h2>Set rewards</h2><p>ETH each Gobz gets for the whole plan. Only new stakes use the new numbers. Write 0 to close a plan.</p>
+      <div class="row"><div><label>24 Hours</label><input id="r0" inputmode="decimal" placeholder="0.0005"></div><div><label>7 Days</label><input id="r1" inputmode="decimal" placeholder="0.005"></div><div><label>30 Days</label><input id="r2" inputmode="decimal" placeholder="0.03"></div></div>
+      <button id="bRates">Save rewards</button><div class="msg" id="mRates"></div></div>
+    <div class="card"><h2>Add ETH to the pool</h2><p>Send creator fee ETH into the bank so people can stake.</p>
+      <label>Amount in ETH</label><input id="dep" inputmode="decimal" placeholder="0.5">
+      <button id="bDep">Add ETH</button><div class="msg" id="mDep"></div></div>
+    <div class="card"><h2>Open time and pause</h2><p>Time is in UTC.</p>
+      <label>Open date and time (UTC)</label><input id="openAt" type="datetime-local">
+      <button id="bOpen" class="line">Save open time</button>
+      <button id="bPause" class="line">Pause new stakes</button><div class="msg" id="mOpen"></div></div>
+    <div class="card"><h2>Take out free ETH</h2><p>Only the part not promised to stakers.</p>
+      <label>Amount in ETH</label><input id="wAmt" inputmode="decimal" placeholder="0.1"><label>Send to</label><input id="wTo" placeholder="0x...">
+      <button id="bW" class="line">Take out</button><div class="msg" id="mW"></div></div>
+    <div class="card"><h2>Switch reward to a token</h2><p>For later. Paste the token address. New stakes will be paid in that token. Write 0x0000000000000000000000000000000000000000 to go back to ETH.</p>
+      <label>Token address</label><input id="tok" placeholder="0x...">
+      <button id="bTok" class="line">Save reward asset</button><div class="msg" id="mTok"></div></div>
+    <div class="card" style="border-color:var(--warn);box-shadow:6px 6px 0 var(--warn)"><h2>Emergency</h2><p>Takes out everything in the pool, including ETH promised to stakers. Staked Gobz stay locked until their plans end. Stakers can claim the rest later if you refill the pool.</p>
+      <label>Send to</label><input id="eTo" placeholder="0x..."><label>Type EMERGENCY to confirm</label><input id="eOk" placeholder="EMERGENCY">
+      <button id="bE" class="red">Withdraw everything</button><div class="msg" id="mE"></div></div>
+  </div>
+</div>
+<script>
+(function(){
+const E=window.ethers,CHAIN=4663,HEX='0x1237',RPC='https://rpc.mainnet.chain.robinhood.com',VAULT='0xE20A31F15fd08a21DC7e9Ed3364f5De4021A1765';
+const ABI=['function info() view returns (uint256[3] rates, uint256[3] durations, uint256[3] counts, address asset, uint256 poolBalance, uint256 poolReserved, uint256 open, bool isPaused)','function owner() view returns (address)','function setRewards(uint256,uint256,uint256)','function setRewardAsset(address)','function setOpenAt(uint256)','function setPaused(bool)','function withdrawFree(address,uint256,address)','function emergencyWithdraw(address,address)','function rewardAsset() view returns (address)'];
+const $=id=>document.getElementById(id);
+const ro=new E.JsonRpcProvider(RPC,CHAIN,{staticNetwork:true}),vR=new E.Contract(VAULT,ABI,ro);
+let me='',OWNER='',INFO=null;
+const eth=w=>Number(E.formatEther(w)).toString()+' ETH';
+const why=e=>{const m=(e&&(e.reason||e.shortMessage||e.message))||'Something went wrong.';return /reject|denied/i.test(m)?'Cancelled in your wallet.':m.replace(/^execution reverted:?\s*/i,'').slice(0,160)};
+const say=(id,m,err)=>{$(id).textContent=m||'';$(id).className='msg'+(err?' err':'')};
+async function load(){
+  try{const i=await vR.info();INFO=i;OWNER=await vR.owner();
+    $('sBal').textContent=eth(i.poolBalance);$('sRes').textContent=eth(i.poolReserved);$('sFree').textContent=eth(i.poolBalance>i.poolReserved?i.poolBalance-i.poolReserved:0n);
+    $('sCnt').textContent=[...i.counts].map(Number).join(' / ');$('sRates').textContent=[...i.rates].map(r=>Number(E.formatEther(r))).join(' / ');
+    const d=new Date(Number(i.open)*1000);$('sOpen').textContent=d.toISOString().replace('T',' ').slice(0,16)+' UTC';$('sState').textContent=i.isPaused?'Paused':'Running';
+    $('sAsset').textContent=i.asset===E.ZeroAddress?'ETH':i.asset;$('bPause').textContent=i.isPaused?'Resume new stakes':'Pause new stakes';
+    if(!$('openAt').value)$('openAt').value=d.toISOString().slice(0,16);
+    if(!$('r0').value&&i.rates[0]>0n){[0,1,2].forEach(k=>$('r'+k).value=E.formatEther(i.rates[k]))}
+    document.body.classList.toggle('ok',!!me&&me.toLowerCase()===OWNER.toLowerCase());
+    if(me&&me.toLowerCase()!==OWNER.toLowerCase())$('gate').textContent='This wallet is not the owner. Connect the wallet that deployed the bank.';
+  }catch(e){$('sState').textContent='Could not reach Robinhood Chain'}
+}
+async function signer(){
+  if(!window.ethereum)throw new Error('No wallet found. Open this page in your wallet app browser.');
+  const cid=parseInt(await window.ethereum.request({method:'eth_chainId'}),16);
+  if(cid!==CHAIN){try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:HEX}]})}catch(e){if(e&&e.code===4902)await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:HEX,chainName:'Robinhood Chain',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:[RPC]}]});else throw e}}
+  return new E.BrowserProvider(window.ethereum).getSigner();
+}
+async function run(btn,msg,fn,done){btn.disabled=true;say(msg,'Confirm in your wallet...');try{const s=await signer();const tx=await fn(s,new E.Contract(VAULT,ABI,s));say(msg,'Waiting for the network...');await tx.wait();say(msg,done);await load()}catch(e){say(msg,why(e),true)}btn.disabled=false}
+const num=v=>{v=String(v).trim();if(!/^\d*\.?\d+$/.test(v))throw new Error('Write a number, like 0.005');return E.parseEther(v)};
+$('conn').onclick=async()=>{try{const a=await window.ethereum.request({method:'eth_requestAccounts'});me=E.getAddress(a[0]);await signer();$('who').textContent=me.slice(0,6)+'...'+me.slice(-4);$('conn').textContent='Connected';await load()}catch(e){$('gate').textContent=why(e)}};
+$('bRates').onclick=()=>{let r;try{r=[0,1,2].map(k=>num($('r'+k).value||'0'))}catch(e){return say('mRates',e.message,true)}run($('bRates'),'mRates',(s,v)=>v.setRewards(r[0],r[1],r[2]),'Rewards saved.')};
+$('bDep').onclick=()=>{let a;try{a=num($('dep').value)}catch(e){return say('mDep',e.message,true)}run($('bDep'),'mDep',s=>s.sendTransaction({to:VAULT,value:a}),'ETH added to the pool.')};
+$('bOpen').onclick=()=>{const v=$('openAt').value;if(!v)return say('mOpen','Pick a date and time.',true);const t=Math.floor(Date.parse(v+':00Z')/1000);run($('bOpen'),'mOpen',(s,c)=>c.setOpenAt(t),'Open time saved.')};
+$('bPause').onclick=()=>run($('bPause'),'mOpen',(s,c)=>c.setPaused(!INFO.isPaused),INFO&&INFO.isPaused?'New stakes are open again.':'New stakes are paused.');
+$('bW').onclick=()=>{let a;try{a=num($('wAmt').value)}catch(e){return say('mW',e.message,true)}const to=$('wTo').value.trim();if(!E.isAddress(to))return say('mW','Paste a valid wallet address.',true);run($('bW'),'mW',(s,c)=>c.withdrawFree(INFO.asset,a,to),'Sent.')};
+$('bTok').onclick=()=>{const t=$('tok').value.trim();if(!E.isAddress(t))return say('mTok','Paste a valid token address.',true);run($('bTok'),'mTok',(s,c)=>c.setRewardAsset(t),'Reward asset saved.')};
+$('bE').onclick=()=>{const to=$('eTo').value.trim();if(!E.isAddress(to))return say('mE','Paste a valid wallet address.',true);if($('eOk').value.trim()!=='EMERGENCY')return say('mE','Type EMERGENCY to confirm.',true);if(!confirm('Withdraw everything from the bank?'))return;run($('bE'),'mE',(s,c)=>c.emergencyWithdraw(INFO.asset,to),'Everything was sent.')};
+load();setInterval(load,30000);
+})();
+</script>
+</body>
+</html>
