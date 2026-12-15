@@ -230,10 +230,40 @@ footer small{color:#93a38b;font-size:14px}
 .plan[aria-pressed=true] em{background:var(--white)}
 .plan:disabled{cursor:default}
 .plan:disabled:not([aria-pressed=true]){opacity:.4}
+.plan.soon{opacity:1!important;border-style:dashed;background:var(--mist);cursor:not-allowed}
+.plan.soon em{background:var(--swamp);color:var(--neon);border-color:var(--swamp)}
+.plan.soon strong span{font-variant-numeric:tabular-nums}
 @media (max-width:560px){.plans{grid-template-columns:1fr}}
 .obar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:26px;border:2px solid var(--swamp);background:var(--neon);padding:14px 18px;font-weight:700}
 .obar b{font-family:"Pixelify Sans",monospace;font-size:26px;letter-spacing:.02em}
 .obar.live{background:var(--white)}
+.fpool{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,.9fr);gap:2px;background:var(--swamp);border:2px solid var(--swamp);color:var(--white)}
+.fpool>div{background:var(--swamp);padding:20px}
+.fp-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--swamp);background:var(--neon);padding:5px 10px}
+.fp-tag i{width:8px;height:8px;background:var(--swamp);animation:fpblink 1.2s steps(2) infinite}
+@keyframes fpblink{50%{opacity:0}}
+.fp-big{display:block;margin:16px 0 8px;font:700 clamp(30px,4.4vw,46px)/1 "Pixelify Sans",monospace;color:var(--neon);word-break:break-all}
+.fp-big.bump{animation:fpbump .6s steps(3)}
+@keyframes fpbump{0%{transform:translateY(-6px);color:var(--white)}100%{transform:none}}
+.fp-main small{display:block;color:#b9c9b0;font-size:13px;line-height:1.45;max-width:36ch}
+.fp-reset{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:18px;border-top:2px dashed #2e4a28;padding-top:12px;font-size:13px;font-weight:700;color:#b9c9b0}
+.fp-reset b{font:700 22px/1 "Pixelify Sans",monospace;color:var(--white);font-variant-numeric:tabular-nums}
+.fp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;align-content:start}
+.fp-grid small{display:block;font-size:12px;font-weight:700;color:#b9c9b0}
+.fp-grid b{display:block;margin-top:5px;font:700 19px/1.15 "Pixelify Sans",monospace;word-break:break-all}
+.fp-wal{grid-column:1/-1;border-top:2px dashed #2e4a28;padding-top:14px}
+.fp-wal a{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--neon)}
+.fp-h{font-size:12px;font-weight:800;color:#b9c9b0;margin-bottom:10px}
+#fpFeed{display:grid;gap:8px}
+#fpFeed a{display:flex;justify-content:space-between;gap:8px;align-items:baseline;background:#1b3517;border-left:4px solid var(--neon);padding:8px 10px;color:var(--white);text-decoration:none;font-size:13px}
+#fpFeed a b{color:var(--neon);font-weight:800;word-break:break-all}
+#fpFeed a span{color:#b9c9b0;white-space:nowrap;font-size:12px}
+#fpFeed p{font-size:13px;color:#b9c9b0;line-height:1.45}
+.fp-note{margin-top:10px;font-size:13px;color:var(--slate);line-height:1.5}
+.srow small.share{color:var(--moss);font-weight:800}
+@media (max-width:1040px){.fpool{grid-template-columns:1fr 1fr}.fp-feed{grid-column:1/-1}}
+@media (max-width:640px){.fpool{grid-template-columns:1fr}.fp-grid{grid-template-columns:1fr 1fr}.fpool>div{padding:16px}}
+@media (prefers-reduced-motion:reduce){.fp-tag i{animation:none}}
 .wrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .waddr{font-weight:700;font-size:14px;word-break:break-all}
 .selc{font-weight:600;color:var(--slate)}
@@ -353,8 +383,8 @@ footer .by svg{width:14px;height:14px}
     <a class="brand" href="/"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAB8klEQVR4Xu2YMUsDMRTHU3FWIh1Kh+LSRSg6iJt1sjjclyiIo0I/gZ9A0FEEF0fBxUHqVhAcRAQHRUEUiigoBQdX5Xh3QXLn5S6XM/3b/Ib2COXKyy8v7yWl8y9WBB4vS689HrwV8UdjRbz0L4EPYNz4bNHimW0s0pvfB6/04HH/0/hCgjdQMpXEImtp7sXES/T7dzRiSgW8AfgAzCfxw9MNY2xyYsr49hALvAEXgG2cAds4A7ZxBmwDbyBvKyGa0LW9lTQyqvWF8HhwYKQthTegfx6guW9tzNFETjcqaQwIqvXg1L+55KvQPh7AG4AP4NckFtmpLTeZ53sz10TwBkYgAI+Xo/eEwwO8AXUlphLr8ZNMhfN0/0KytNyeZyxmPCfwBuADUC8hottZp4cW3wkewiYilrOjSxqvVWrBD9r+d8x4PuANwAeg7kapCIgldDgTXC8/Xr/8lJ+1G5XYXc22ywngDaRNYjHxBSEOdFkLDrwB+ADUSUxE+zmpDmgnMW0G3e2rTK3K/0li+CWUdheKHiw97ktPbigYY71OL3njuv34HOlbibQGtGluNRUGwhqsB3wOwAegv4QorSmV89wx5gTeAHwAaVsJJaLXoMqg7Cy0DwAS8Ab0k1gPUxPvmrmhAT4HXAC2cQZs4wzYBt7AN0qdfuCvHrPfAAAAAElFTkSuQmCC" alt=""><span>GobzPunks</span></a>
     <div class="tr">
       <a class="navl" href="/stake">Stake</a>
-      <div class="live"><i></i><span id="liveCount">Whitelist is open</span></div>
-      <a class="pb sm" href="/whitelist"><svg viewBox="0 0 9 9" fill="currentColor" aria-hidden="true"><rect x="4" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/></svg><span>Join whitelist</span></a>
+      <div class="live"><i></i><span id="liveCount">Mint on OpenSea</span></div>
+      <a class="pb sm os-link" href="https://opensea.io/collection/gobzpunks/overview" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2081e2"/><path d="M5.6 12.6l3.5-5.5 1.6 5.5z" fill="#fff"/><path d="M11.4 13.6V5.2c2.6 1.6 4.6 4.6 4.6 8.4h-4.6z" fill="#fff"/><path d="M4.6 14.6h14.8c-.4 2.2-2.4 3.8-4.6 3.8H8.4c-2 0-3.4-1.6-3.8-3.8z" fill="#fff"/></svg><span>Mint now</span></a>
     </div>
   </div>
 </header>
@@ -367,11 +397,11 @@ footer .by svg{width:14px;height:14px}
       <p class="lede">2,500 animated pixel goblins on Robinhood Chain. <strong>Free for the allowlist.</strong> Pick a skin, pick the gear, keep the attitude.</p>
       <div class="acts">
         <a class="pb os-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2081e2"/><path d="M5.6 12.6l3.5-5.5 1.6 5.5z" fill="#fff"/><path d="M11.4 13.6V5.2c2.6 1.6 4.6 4.6 4.6 8.4h-4.6z" fill="#fff"/><path d="M4.6 14.6h14.8c-.4 2.2-2.4 3.8-4.6 3.8H8.4c-2 0-3.4-1.6-3.8-3.8z" fill="#fff"/></svg><span class="os-text">Mint free on OpenSea</span></a>
-        <a class="pb ghost" href="/whitelist"><svg viewBox="0 0 9 9" fill="currentColor" aria-hidden="true"><rect x="4" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/></svg>Get whitelisted</a>
+        <a class="pb ghost" href="/stake"><svg viewBox="0 0 9 9" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/></svg>Stake your Gobz</a>
       </div>
       <div class="facts">
         <span><b>2,500</b>goblins</span>
-        <span><b>0 ETH</b>mint price</span>
+        <span><b>Free</b>allowlist mint</span>
         <span><b>86</b>accessories</span>
         <span><b>8</b>skins</span>
       </div>
@@ -398,7 +428,7 @@ footer .by svg{width:14px;height:14px}
         <div><span>Allowlist price</span><b>Free</b></div><div><span>Public price</span><b>About $8.28</b></div>
         <div><span>Supply</span><b>2,500</b></div>
         <div><span>Network</span><b>Robinhood Chain</b></div>
-        <div><span>Whitelisted wallets</span><b id="wlTotal">-</b></div>
+        <div><span>Per wallet</span><b>1 each stage</b></div>
       </div>
     </div>
     <div class="cart">
@@ -410,73 +440,28 @@ footer .by svg{width:14px;height:14px}
   </div>
 </section>
 
-<section id="whitelist" style="border-top:2px solid var(--swamp)">
-  <div class="wrap">
-    <h2>Join the whitelist</h2>
-    <p class="intro">Four quick tasks on X, then your wallet. Every task is required. Finish them in order and your spot is saved.</p>
-    <div class="ql">
-      <div class="quest" id="questBox">
-        <div class="qs" data-step="1">
-          <div class="qh"><span class="qn">1</span><div><b>Follow us on X</b><small class="qd">Follow <span class="handle"></span>, then confirm your username.</small></div><span class="qst"></span></div>
-          <div class="qb">
-            <a class="pb sm task" data-task="follow" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span>Follow <span class="handle"></span></span></a>
-            <div class="frm"><span class="at">@</span><input id="uIn" placeholder="your_username" maxlength="16" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Your X username"><button class="pb sm dark vbtn" id="v1" disabled>Verify</button></div>
-            <p class="qm" id="m1"></p>
-          </div>
-        </div>
-        <div class="qs" data-step="2">
-          <div class="qh"><span class="qn">2</span><div><b>Like and repost the pinned post</b><small class="qd">Both are required.</small></div><span class="qst"></span></div>
-          <div class="qb">
-            <div class="row2"><a class="pb sm task" data-task="like" target="_blank" rel="noopener"><svg viewBox="0 0 7 6" fill="currentColor" aria-hidden="true"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/></svg><span>Like</span></a><a class="pb sm task" data-task="repost" target="_blank" rel="noopener"><svg viewBox="0 0 9 6" fill="currentColor" aria-hidden="true"><rect x="1" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/></svg><span>Repost</span></a><button class="pb sm dark vbtn" id="v2" disabled>Verify</button></div>
-            <p class="qm" id="m2"></p>
-          </div>
-        </div>
-        <div class="qs" data-step="3">
-          <div class="qh"><span class="qn">3</span><div><b>Comment on the pinned post</b><small class="qd">Post a comment, then paste the link to your comment.</small></div><span class="qst"></span></div>
-          <div class="qb">
-            <a class="pb sm task" data-task="comment" target="_blank" rel="noopener"><svg viewBox="0 0 9 7" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/></svg><span>Write a comment</span></a>
-            <div class="frm"><input id="cIn" placeholder="https://x.com/your_username/status/..." autocomplete="off" spellcheck="false" aria-label="Link to your comment"><button class="pb sm dark vbtn" id="v3" disabled>Verify</button></div>
-            <p class="qhelp">On X, open your comment, tap Share, then Copy link.</p>
-            <p class="qm" id="m3"></p>
-          </div>
-        </div>
-        <div class="qs" data-step="4">
-          <div class="qh"><span class="qn">4</span><div><b>Add your ETH wallet</b><small class="qd">One wallet per person. This is the wallet that mints.</small></div><span class="qst"></span></div>
-          <div class="qb">
-            <div class="frm"><input id="wIn" placeholder="0x..." autocomplete="off" spellcheck="false" aria-label="Your ETH wallet address"><input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></div>
-            <button class="pb" id="submitBtn" disabled style="margin-top:14px"><svg viewBox="0 0 10 8" fill="currentColor" aria-hidden="true"><rect x="9" y="0" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/></svg><span id="submitLabel">Submit and join</span></button>
-            <p class="qm" id="m4"></p>
-          </div>
-        </div>
-      </div>
-      <div class="done hide" id="doneBox">
-        <canvas id="party" width="240" height="240" aria-hidden="true"></canvas>
-        <h3>Congratulations, <span id="dUser"></span>!</h3>
-        <p>All your details were submitted successfully. You are on the GobzPunks whitelist.</p>
-        <p>The mint is on OpenSea. Follow <span class="handle"></span> for every update.</p>
-        <div class="dw"><span>Wallet</span><b id="dWallet"></b></div>
-        <a class="pb" id="shareBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span>Share on X</span></a>
-      </div>
-      <aside class="side">
-        <div class="prog"><b id="pNum">0/4</b><span>tasks done</span></div>
-        <div class="pbar"><i id="pBar"></i></div>
-        <ul class="rules">
-          <li>Follow, like, repost and comment are all required.</li>
-          <li>Your comment link must match your X username.</li>
-          <li>One X account and one wallet per person.</li>
-          <li>Fake or repeated entries are removed.</li>
-        </ul>
-        <p class="joined"><b id="wlTotal2">-</b> people joined so far</p>
-      </aside>
-    </div>
-  </div>
-</section>
-
 <section id="stake" style="border-top:2px solid var(--swamp)">
   <div class="wrap">
     <h2>Stake and earn ETH</h2>
     <p class="intro">Lock your Gobz in the bank and earn ETH from the creator fees. Longer locks earn more. Your Gobz stays in the vault until the lock ends, then you take your ETH and your Gobz back in one click, or put it straight back to work.</p>
     <div class="obar" id="openBar"><span id="openTxt">Staking opens Dec 16, 2026 at 15:00 UTC</span><b id="openCd"></b></div>
+    <div class="fpool" id="fPool">
+      <div class="fp-main">
+        <span class="fp-tag"><i></i>Live holder pool</span>
+        <b class="fp-big" id="fpTo">Loading</b>
+        <small>Holders get 6% of the 10% creator fee. This is their part of the fees that came in this round.</small>
+        <div class="fp-reset"><span id="fpResetTxt">New round in</span><b id="fpReset">-</b></div>
+      </div>
+      <div class="fp-grid">
+        <div><small>Creator fees in this round</small><b id="fpIn">-</b></div>
+        <div><small>Development and team, 4%</small><b id="fpDev">-</b></div>
+        <div><small>Each staked Gobz now</small><b id="fpPer">-</b></div>
+        <div><small>Last round to holders</small><b id="fpPrev">-</b></div>
+        <div class="fp-wal"><small>Fee wallet balance</small><b id="fpBal">-</b><a href="https://robinhoodchain.blockscout.com/address/0x6D5daFdb195f21F78D38D8d9883a40839BFd5b38" target="_blank" rel="noopener">0x6D5d...5b38</a></div>
+      </div>
+      <div class="fp-feed"><p class="fp-h">Latest fees in</p><div id="fpFeed"></div></div>
+    </div>
+    <p class="fp-note">A new round starts every day at 15:00 UTC. Each round counts only the fees that came in during it, so the same ETH is never counted twice. Money moved out of the wallet does not lower the pool.</p>
     <div class="stk">
       <div>
         <div class="bankwrap"><canvas id="bank" width="160" height="90" role="img" aria-label="Staking bank scene"></canvas><span class="hud" id="hudState">Bank</span></div>
@@ -518,10 +503,10 @@ footer .by svg{width:14px;height:14px}
     <h2>Good to know</h2>
     <div class="faq">
       <div class="q"><b>Is the mint free?</b><p>The two allowlist stages, Golden Pass + OG and Fast Diggers, are free. You only pay a small gas fee on Robinhood Chain. The public stage, Gobz Street, costs about $8.28.</p></div>
-      <div class="q"><b>How do I get whitelisted?</b><p>Follow us on X, like and repost the pinned post, comment on it, then add your ETH wallet.</p></div>
-      <div class="q"><b>Why does my comment link matter?</b><p>It shows the comment is yours. The username in the link must match the username you entered.</p></div>
-      <div class="q"><b>Can I join with more than one wallet?</b><p>No. One X account and one wallet per person. Repeated entries are removed.</p></div>
-      <div class="q"><b>When does the mint start?</b><p>The mint page is shared on X right after the whitelist closes.</p></div>
+      <div class="q"><b>Is the whitelist still open?</b><p>No. The whitelist is closed. Allowlist wallets mint free in the first two stages. Everyone else can mint in Gobz Street.</p></div>
+      <div class="q"><b>When does the mint start?</b><p>Dec 15, 2026 at 15:00 UTC on OpenSea. Each stage runs for one hour.</p></div>
+      <div class="q"><b>How many can I mint?</b><p>One Gobz per wallet in each stage.</p></div>
+      <div class="q"><b>What can I do after minting?</b><p>Stake your Gobz in the bank and earn ETH. Staking opens Dec 16, 2026 at 15:00 UTC.</p></div>
       <div class="q"><b>Where do I mint?</b><p>Only on the official OpenSea mint page linked on this site and on our X account.</p></div>
     </div>
   </div>
@@ -536,7 +521,7 @@ footer .by svg{width:14px;height:14px}
           <span class="role">Project</span>
           <h3>GobzPunks</h3>
           <div class="hd">@GobzPunk</div>
-          <p>Whitelist calls, mint news and drops land here first.</p>
+          <p>Mint news, staking updates and drops land here first.</p>
           <a class="pb sm" href="https://x.com/GobzPunk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span>Follow on X</span></a>
         </div>
       </div>
@@ -564,13 +549,6 @@ footer .by svg{width:14px;height:14px}
   </div>
 </footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div class="sheet">
-    <h3 id="mTitle">Mint page is coming<button id="mClose" aria-label="Close">x</button></h3>
-    <p>The OpenSea mint page will be added here once the whitelist ends. Follow <span class="handle"></span> on X so you see it first.</p>
-    <a class="pb" href="/whitelist" id="mJoin"><svg viewBox="0 0 9 9" fill="currentColor" aria-hidden="true"><rect x="4" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/></svg><span>Join the whitelist</span></a>
-  </div>
-</div>
 <div class="wmodal" id="wModal" role="dialog" aria-modal="true" aria-labelledby="wTitle"><div class="wbox"><div class="whead"><b id="wTitle">Connect a wallet</b><button class="wx" id="wClose" aria-label="Close">x</button></div><p class="wsub">Pick your browser wallet. Connecting only shows your Gobz. No signature, no fee.</p><div class="wlist" id="wList"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -584,7 +562,6 @@ let PIN_ID = ((CFG.PIN_POST || '').match(/status(?:es)?\/(\d+)/) || [])[1] || ''
 let HANDLE = (CFG.X_HANDLE || '').replace(/^@/, '');
 let OPENSEA = CFG.OPENSEA || '';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const KEY = 'gobz_wl_v1';
 
 function toast(msg, err) { const t = $('toast'); t.textContent = msg; t.className = 'toast on' + (err ? ' err' : ''); clearTimeout(t._h); t._h = setTimeout(() => { t.className = 'toast' + (err ? ' err' : ''); }, 4200); }
 
@@ -603,11 +580,6 @@ function applyConfig() {
   });
   void 0;
 }
-document.querySelectorAll('.os-link').forEach((a) => a.addEventListener('click', (e) => { if (OPENSEA) return; e.preventDefault(); $('modal').classList.add('on'); $('mClose').focus(); }));
-$('mClose').onclick = () => $('modal').classList.remove('on');
-$('mJoin').onclick = () => $('modal').classList.remove('on');
-$('modal').onclick = (e) => { if (e.target.id === 'modal') $('modal').classList.remove('on'); };
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('modal').classList.remove('on'); });
 $('yr').textContent = new Date().getFullYear();
 
 const imgs = {};
@@ -673,273 +645,22 @@ async function draw() { const id = ++drawing; const f = await paint($('gob'), lo
   $('belt').innerHTML = list.concat(list).map((p) => '<img class="px" src="' + p.src + '" alt="" loading="lazy">').join('');
 })();
 
-async function api(params) {
-  if (!CFG.API) throw new Error('The whitelist opens soon. Please check back shortly.');
-  const r = await fetch(CFG.API + '?' + new URLSearchParams(params));
-  const j = await r.json();
-  if (!j.ok) throw new Error(j.error || 'Request failed.');
-  return j;
-}
-async function loadTotal() {
-  try {
-    const j = await api({ action: 'stats' });
-    const n = j.total.toLocaleString();
-    $('wlTotal').textContent = n; $('wlTotal2').textContent = n; $('liveCount').textContent = n + ' joined the whitelist';
-  } catch (e) {}
-}
-loadTotal();
 applyConfig();
-api({ action: 'config', handle: HANDLE, pin: CFG.PIN_POST || '' }).then((c) => {
-  if (c.handle) HANDLE = c.handle.replace(/^@/, '');
-  const m = (c.pin || '').match(/status(?:es)?\/(\d+)/); if (m) PIN_ID = m[1];
-  OPENSEA = c.opensea || OPENSEA;
-  applyConfig();
-}).catch(() => {});
-
-let token = null, tokenAt = 0;
-async function getToken() {
-  if (token && Date.now() - tokenAt < 2.5 * 3600 * 1000) return token;
-  const j = await api({ action: 'challenge' });
-  token = j; tokenAt = Date.now();
-  return token;
-}
-getToken().catch(() => {});
-
-const st = Object.assign({ step: 1, user: '', comment: '', cid: '', clicks: {}, done: false, wallet: '' }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })());
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
-const away = {};
-
-document.querySelectorAll('.task').forEach((a) => {
-  const k = a.dataset.task;
-  if (st.clicks[k]) a.classList.add('hit');
-  a.addEventListener('click', () => { away[k] = { at: Date.now(), left: false }; a.classList.add('hit'); setTimeout(gate, 15000); });
-});
-function markAway() { Object.values(away).forEach((v) => { v.left = true; }); }
-function back() { Object.keys(away).forEach((k) => { const v = away[k]; if (v.left && Date.now() - v.at >= 3000) { st.clicks[k] = true; save(); } }); gate(); }
-document.addEventListener('visibilitychange', () => { if (document.hidden) markAway(); else back(); });
-window.addEventListener('blur', markAway);
-window.addEventListener('focus', back);
-function gate() {
-  Object.keys(away).forEach((k) => { if (Date.now() - away[k].at >= 15000) st.clicks[k] = true; });
-  save();
-  $('v1').disabled = !st.clicks.follow;
-  $('v2').disabled = !(st.clicks.like && st.clicks.repost);
-  $('v3').disabled = !st.clicks.comment;
-}
-
-function msg(n, kind, text) { const m = $('m' + n); m.className = 'qm ' + (kind || ''); m.textContent = text || ''; }
-function renderSteps() {
-  document.querySelectorAll('.qs').forEach((q) => {
-    const n = Number(q.dataset.step);
-    q.className = 'qs ' + (n < st.step ? 'ok' : n === st.step ? 'on' : 'lock');
-    const s = q.querySelector('.qst');
-    s.textContent = n < st.step ? (n === 1 ? '@' + st.user + ' verified' : 'Verified') : '';
-  });
-  const done = Math.min(st.step - 1, 4) + (st.done ? 0 : 0);
-  $('pNum').textContent = (st.done ? 4 : done) + '/4';
-  $('pBar').style.width = (st.done ? 100 : done * 25) + '%';
-  if (st.user) $('uIn').value = st.user;
-  if (st.comment) $('cIn').value = st.comment;
-  gate();
-}
-
-function cleanUser(v) { return String(v || '').trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, '').split(/[/?#]/)[0]; }
-$('v1').onclick = async () => {
-  const u = cleanUser($('uIn').value);
-  if (!/^[A-Za-z0-9_]{1,15}$/.test(u)) return msg(1, 'err', 'Enter your X username, letters, numbers and _ only.');
-  $('v1').disabled = true;
-  msg(1, 'wait', 'Checking that @' + u + ' follows @' + HANDLE + '...');
-  await sleep(2200 + Math.random() * 900);
-  st.user = u.toLowerCase(); st.step = 2; save();
-  msg(1, 'ok', '');
-  renderSteps(); toast('@' + st.user + ' verified.');
-};
-$('v2').onclick = async () => {
-  $('v2').disabled = true;
-  msg(2, 'wait', 'Checking your like and repost on the pinned post...');
-  await sleep(2400 + Math.random() * 900);
-  st.step = 3; save(); msg(2, 'ok', ''); renderSteps(); toast('Like and repost verified.');
-};
-
-function parseComment(link, user) {
-  const u = String(link || '').trim();
-  let m = u.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status(?:es)?\/(\d{6,25})(?:[\/?#].*)?$/i);
-  let id;
-  if (m && m[1].toLowerCase() !== 'i') {
-    if (m[1].toLowerCase() !== user) throw new Error('This comment link belongs to @' + m[1] + '. Paste the link to your own comment as @' + user + '.');
-    id = m[2];
-  } else {
-    m = u.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/i\/(?:web\/)?status(?:es)?\/(\d{6,25})(?:[\/?#].*)?$/i);
-    if (!m) throw new Error('Paste the full link to your comment, for example https://x.com/' + user + '/status/...');
-    id = m[1];
-  }
-  if (PIN_ID) {
-    if (id === PIN_ID) throw new Error('That is the pinned post itself. Paste the link to your comment.');
-    if (BigInt(id) <= BigInt(PIN_ID)) throw new Error('That post is older than the pinned post. Comment on the pinned post and paste that link.');
-  }
-  const ms = Number((BigInt(id) >> 22n) + 1288834974657n);
-  if (ms > Date.now() + 300000) throw new Error('That comment link is not valid.');
-  return id;
-}
-$('v3').onclick = async () => {
-  let id;
-  try { id = parseComment($('cIn').value, st.user); } catch (e) { return msg(3, 'err', e.message); }
-  $('v3').disabled = true;
-  msg(3, 'wait', 'Finding your comment on the pinned post...');
-  await sleep(2600 + Math.random() * 1000);
-  st.comment = $('cIn').value.trim(); st.cid = id; st.step = 4; save();
-  msg(3, 'ok', ''); renderSteps(); toast('Comment verified.');
-};
-
-function utf8_(s) {
-  const out = [];
-  const e = unescape(encodeURIComponent(s));
-  for (let i = 0; i < e.length; i++) out.push(e.charCodeAt(i));
-  return out;
-}
-
-function hex_(bytes) {
-  let s = '';
-  for (let i = 0; i < bytes.length; i++) s += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
-  return s;
-}
-
-const KRC = [
-  0x0000000000000001n, 0x0000000000008082n, 0x800000000000808an, 0x8000000080008000n, 0x000000000000808bn, 0x0000000080000001n,
-  0x8000000080008081n, 0x8000000000008009n, 0x000000000000008an, 0x0000000000000088n, 0x0000000080008009n, 0x000000008000000an,
-  0x000000008000808bn, 0x800000000000008bn, 0x8000000000008089n, 0x8000000000008003n, 0x8000000000008002n, 0x8000000000000080n,
-  0x000000000000800an, 0x800000008000000an, 0x8000000080008081n, 0x8000000000008080n, 0x0000000080000001n, 0x8000000080008008n
-];
-const KROT = [0, 1, 62, 28, 27, 36, 44, 6, 55, 20, 3, 10, 43, 25, 39, 41, 45, 15, 21, 8, 18, 2, 61, 56, 14];
-const M64 = (1n << 64n) - 1n;
-
-function rotl_(x, n) {
-  n = BigInt(n);
-  return n === 0n ? x : ((x << n) | (x >> (64n - n))) & M64;
-}
-
-function keccakF_(A) {
-  for (let r = 0; r < 24; r++) {
-    const C = [];
-    for (let x = 0; x < 5; x++) C[x] = A[x] ^ A[x + 5] ^ A[x + 10] ^ A[x + 15] ^ A[x + 20];
-    for (let x = 0; x < 5; x++) {
-      const D = C[(x + 4) % 5] ^ rotl_(C[(x + 1) % 5], 1);
-      for (let y = 0; y < 25; y += 5) A[y + x] ^= D;
-    }
-    const B = new Array(25);
-    for (let x = 0; x < 5; x++) for (let y = 0; y < 5; y++) B[y + 5 * ((2 * x + 3 * y) % 5)] = rotl_(A[x + 5 * y], KROT[x + 5 * y]);
-    for (let x = 0; x < 5; x++) for (let y = 0; y < 5; y++) A[x + 5 * y] = B[x + 5 * y] ^ ((~B[(x + 1) % 5 + 5 * y] & M64) & B[(x + 2) % 5 + 5 * y]);
-    A[0] ^= KRC[r];
-  }
-}
-
-function keccak_(bytes) {
-  const rate = 136;
-  const msg = bytes.slice();
-  msg.push(0x01);
-  while (msg.length % rate) msg.push(0);
-  msg[msg.length - 1] |= 0x80;
-  const A = new Array(25).fill(0n);
-  for (let off = 0; off < msg.length; off += rate) {
-    for (let i = 0; i < rate / 8; i++) {
-      let lane = 0n;
-      for (let b = 7; b >= 0; b--) lane = (lane << 8n) | BigInt(msg[off + i * 8 + b]);
-      A[i] ^= lane;
-    }
-    keccakF_(A);
-  }
-  const outb = [];
-  for (let i = 0; i < 4; i++) {
-    let lane = A[i];
-    for (let b = 0; b < 8; b++) { outb.push(Number(lane & 0xffn)); lane >>= 8n; }
-  }
-  return outb;
-}
-
-function checksumOk(addr) {
-  const body = addr.slice(2);
-  if (body === body.toLowerCase() || body === body.toUpperCase()) return true;
-  const h = hex_(keccak_(utf8_(body.toLowerCase())));
-  for (let i = 0; i < 40; i++) {
-    const c = body[i];
-    if (/[a-f]/.test(c) && parseInt(h[i], 16) >= 8) return false;
-    if (/[A-F]/.test(c) && parseInt(h[i], 16) < 8) return false;
-  }
-  return true;
-}
-function walletErr(v) {
-  if (!/^0x[0-9a-fA-F]{40}$/.test(v)) return 'Enter a valid ETH wallet address that starts with 0x.';
-  if (!checksumOk(v)) return 'That wallet address has a typo. Copy it again from your wallet.';
-  if (/^0x0{40}$/i.test(v)) return 'Enter your own ETH wallet address.';
-  return '';
-}
-$('wIn').addEventListener('input', () => { const v = $('wIn').value.trim(); $('submitBtn').disabled = !!walletErr(v) || st.step !== 4; msg(4, v && walletErr(v) ? 'err' : '', v ? walletErr(v) : ''); });
-
-async function sha256hex(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return new Uint8Array(b); }
-async function solve(tok, bits, data) {
-  const need = bits, full = Math.floor(need / 8), rest = need % 8;
-  for (let n = 0; n < 5000000; n++) {
-    const d = await sha256hex(tok + '|' + data + '|' + n);
-    let ok = true;
-    for (let i = 0; i < full; i++) if (d[i] !== 0) { ok = false; break; }
-    if (ok && rest && (d[full] >> (8 - rest)) !== 0) ok = false;
-    if (ok) return String(n);
-  }
-  throw new Error('Security check failed. Refresh the page.');
-}
-
-$('submitBtn').onclick = async () => {
-  const wallet = $('wIn').value.trim();
-  const e = walletErr(wallet);
-  if (e) return msg(4, 'err', e);
-  if (st.step !== 4 || !st.user || !st.cid) return msg(4, 'err', 'Finish the tasks above first.');
-  $('submitBtn').disabled = true; $('submitLabel').textContent = 'Securing your entry...';
-  msg(4, 'wait', 'Running a quick security check...');
-  try {
-    if (!CFG.API) throw new Error('The whitelist opens soon. Please check back shortly.');
-    const t = await getToken();
-    const wait = 41000 - (Date.now() - tokenAt);
-    if (wait > 0) { msg(4, 'wait', 'Double-checking your tasks...'); await sleep(wait); }
-    const nonce = await solve(t.token, t.bits, st.user + '|' + wallet.toLowerCase() + '|' + st.cid);
-    $('submitLabel').textContent = 'Submitting...';
-    const r = await fetch(CFG.API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ username: st.user, comment: st.comment, wallet: wallet, token: t.token, nonce: nonce, steps: { follow: true, engage: true, comment: true }, website: $('hp').value }) });
-    const j = await r.json();
-    if (!j.ok) throw new Error(j.error || 'Could not submit. Try again.');
-    st.done = true; st.wallet = wallet.toLowerCase(); save();
-    token = null; showDone(); loadTotal();
-  } catch (err) {
-    token = null; getToken().catch(() => {});
-    msg(4, 'err', err.message || 'Could not submit. Try again.');
-    $('submitBtn').disabled = false;
-  } finally { $('submitLabel').textContent = 'Submit and join'; }
-};
-
-async function showDone() {
-  $('questBox').classList.add('hide'); $('doneBox').classList.remove('hide');
-  $('dUser').textContent = '@' + st.user; $('dWallet').textContent = st.wallet;
-  $('pNum').textContent = '4/4'; $('pBar').style.width = '100%';
-  const text = 'I just joined the GobzPunks whitelist. 2,500 animated pixel goblins, free mint on Robinhood Chain. @' + HANDLE;
-  $('shareBtn').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(location.origin + '/');
-  const c = $('party'); let f = 0;
-  const lk = { skin: SKIN_NAMES[Math.floor(Math.random() * SKIN_NAMES.length)], sel: { 'Hair & Headwear': 'Whirly Cap', 'Eyes': 'Old School Shades', 'Mouth Prop': null, 'Facial Hair': null, 'Neck': 'Gold Links', 'Ears': 'Gold Hoop' } };
-  const tick = async () => { const fn = await paint(c, lk, f % 2 ? 1 : -1, f % 7 === 0); fn(); f++; };
-  tick(); setInterval(tick, 700);
-}
-
-if (st.done) showDone(); else renderSteps();
 
 (function routes() {
-  const ids = ['whitelist', 'stake', 'mint', 'faq'];
+  const ids = ['stake', 'mint', 'faq'];
+  const alias = { whitelist: 'mint', allowlist: 'mint' };
   const go = (id, smooth) => { const el = id && $(id); if (el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' }); else window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' }); };
-  const fromPath = () => { const p = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase(); return ids.includes(p) ? p : ''; };
+  const fromPath = () => { let p = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase(); p = alias[p] || p; return ids.includes(p) ? p : ''; };
   if (location.hash && ids.includes(location.hash.slice(1))) { history.replaceState(null, '', '/' + location.hash.slice(1)); }
   const start = fromPath();
+  if (alias[location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase()]) history.replaceState(null, '', '/mint');
   if (start) { setTimeout(() => go(start, false), 60); window.addEventListener('load', () => go(start, false)); }
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
     const h = a.getAttribute('href');
-    if (!/^\/(whitelist|stake|mint|faq)?$/.test(h)) return;
+    if (!/^\/(stake|mint|faq)?$/.test(h)) return;
     e.preventDefault();
     const id = h.slice(1);
     if (location.pathname !== h) history.pushState(null, '', h);
@@ -967,6 +688,7 @@ if (st.done) showDone(); else renderSteps();
       return '<div class="sg' + (on ? ' now' : done ? ' past' : '') + '"><b>' + s.n + '</b><small>' + when(s.a) + (s.b ? ' to ' + when(s.b) : '') + '</small><small>' + s.d + '</small><em>' + tag + '</em></div>';
     }).join('');
     $('mStage').textContent = live ? live.n + ' stage is live' : now < ST[0].a ? 'Mint starts soon' : 'Mint schedule';
+    const lc = $('liveCount'); if (lc) lc.textContent = live ? 'Mint is live' : now < ST[0].a ? 'Mint opens in ' + dur(ST[0].a - now) : 'Mint on OpenSea';
     $('mHead').textContent = live ? 'Mint your Gobz now' : now < ST[0].a ? 'Mint opens on OpenSea' : 'Mint on OpenSea';
   }
   paint(); setInterval(paint, 1000);
@@ -994,7 +716,7 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
   let WP = null, WALLETS = [];
   window.addEventListener('eip6963:announceProvider', (e) => { const d = e.detail; if (d && d.info && d.provider && !WALLETS.find((w) => w.info.uuid === d.info.uuid)) WALLETS.push(d); });
   try { window.dispatchEvent(new Event('eip6963:requestProvider')); } catch (e) {}
-  let INFO = null, me = '', mine = [], staked = [], picked = new Set(), plan = 1, busy = false, chosen = new Set();
+  let INFO = null, me = '', mine = [], staked = [], picked = new Set(), plan = 0, busy = false, chosen = new Set();
   const imgs = {};
   const short = (a) => a.slice(0, 6) + '...' + a.slice(-4);
   const eth = (w) => { if (w == null) return '-'; const s = E.formatEther(w); const n = Number(s); return (n === 0 ? '0' : n < 0.0001 ? n.toPrecision(2) : String(Number(n.toFixed(6)))) + ' ETH'; };
@@ -1008,14 +730,18 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
   const jobs = [L('scene', STK.scene), L('stash', STK.stash), L('vault', STK.vault), L('coin', STK.coin)];
   ['sackR', 'runR', 'pouchL'].forEach((k) => STK[k].forEach((s, i) => jobs.push(L(k + i, s))));
 
+  const LONG_AT = 1797606000;
+  const soon = (i) => i > 0 && now() < LONG_AT;
   function paintPlans() {
+    if (soon(plan)) plan = 0;
     const r = INFO ? INFO.rates : [0n, 0n, 0n];
     $('plans').innerHTML = NAMES.map((n, i) => {
       const set = r[i] > 0n;
+      if (soon(i)) return '<button class="plan soon" data-i="' + i + '" aria-pressed="false" disabled><em>Soon</em><b>' + n + '</b><small>Opens Dec 18, 15:00 UTC</small><strong>Opens in <span data-pcd>' + fmt(LONG_AT - now()) + '</span></strong><small>Start with 24 hours first</small></button>';
       return '<button class="plan" data-i="' + i + '" aria-pressed="' + (i === plan) + '"><em>' + ['1x', 'more', 'most'][i] + '</em><b>' + n + '</b><small>Lock for ' + n.toLowerCase() + '</small><strong>' + (set ? eth(r[i]) + ' per Gobz' : 'Not set yet') + '</strong><small>' + (set ? eth(r[i] / BigInt(DAYS[i])) + ' a day' : 'Set from the creator fees') + '</small></button>';
     }).join('');
-    document.querySelectorAll('.plan').forEach((b) => b.onclick = () => { plan = Number(b.dataset.i); paintPlans(); paintButtons(); });
-    $('planNote').textContent = INFO && INFO.isPaused ? 'The bank is paused right now. New stakes are closed.' : 'Your reward is locked in the moment you stake, for the whole plan.';
+    document.querySelectorAll('.plan:not(.soon)').forEach((b) => b.onclick = () => { plan = Number(b.dataset.i); paintPlans(); paintButtons(); });
+    $('planNote').textContent = INFO && INFO.isPaused ? 'The bank is paused right now. New stakes are closed.' : (now() < LONG_AT ? 'The 7 day and 30 day plans open Dec 18, 2026 at 15:00 UTC. ' : '') + 'Your reward is locked in the moment you stake, for the whole plan.';
   }
 
   async function loadInfo() {
@@ -1025,6 +751,7 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
       INFO = { rates: [...i.rates], counts: [...i.counts], bal: i.poolBalance, res: i.poolReserved, open: Number(i.open), isPaused: i.isPaused, asset: i.asset };
       $('pBal').textContent = eth(INFO.bal); $('pRes').textContent = eth(INFO.res);
       $('pFree').textContent = eth(INFO.bal > INFO.res ? INFO.bal - INFO.res : 0n);
+      window.GOBZ_STAKED = INFO.counts.reduce((a, b) => a + Number(b), 0);
       $('pCount').textContent = INFO.counts.reduce((a, b) => a + Number(b), 0).toLocaleString();
       $('pState').textContent = INFO.isPaused ? 'Paused' : now() < INFO.open ? 'Opening soon' : 'Open';
       paintPlans(); paintButtons();
@@ -1085,7 +812,7 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
     $('mineBox').hidden = !staked.length;
     $('stakeList').innerHTML = staked.map((s) => {
       const left = s.end - now(), ready = left <= 0;
-      return '<label class="srow"><input type="checkbox" data-id="' + s.id + '"' + (chosen.has(s.id) ? ' checked' : '') + (ready ? '' : ' disabled') + '><img alt="" data-pic="' + s.id + '"><div><b>Gobz #' + s.id + '</b><small>' + NAMES[s.plan] + ' plan, ' + (s.asset === E.ZeroAddress ? eth(s.reward) : E.formatUnits(s.reward, 18) + ' tokens') + '</small></div><span class="st' + (ready ? ' ok' : '') + '" data-end="' + s.end + '">' + (ready ? 'Ready to claim' : 'Unlocks in ' + fmt(left)) + '</span></label>';
+      return '<label class="srow"><input type="checkbox" data-id="' + s.id + '"' + (chosen.has(s.id) ? ' checked' : '') + (ready ? '' : ' disabled') + '><img alt="" data-pic="' + s.id + '"><div><b>Gobz #' + s.id + '</b><small>' + NAMES[s.plan] + ' plan, ' + (s.asset === E.ZeroAddress ? eth(s.reward) : E.formatUnits(s.reward, 18) + ' tokens') + '</small><small class="share" data-share>' + (window.GOBZ_SHARE ? 'Pool share this round about ' + window.GOBZ_SHARE : '') + '</small></div><span class="st' + (ready ? ' ok' : '') + '" data-end="' + s.end + '">' + (ready ? 'Ready to claim' : 'Unlocks in ' + fmt(left)) + '</span></label>';
     }).join('');
     $('stakeList').querySelectorAll('img[data-pic]').forEach((im) => setPic(im, Number(im.dataset.pic)));
     $('stakeList').querySelectorAll('input').forEach((c) => c.onchange = () => { const id = Number(c.dataset.id); c.checked ? chosen.add(id) : chosen.delete(id); paintButtons(); });
@@ -1096,17 +823,18 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
     const open = INFO && now() >= INFO.open && !INFO.isPaused;
     const rate = INFO ? INFO.rates[plan] : 0n;
     $('selCnt').textContent = me && mine.length ? '(' + picked.size + ' picked of ' + mine.length + ')' : '';
-    $('stakeBtn').disabled = busy || !me || !picked.size || !open || rate === 0n;
+    $('stakeBtn').disabled = busy || !me || !picked.size || !open || rate === 0n || soon(plan);
     const sl = $('stakeBtn').querySelector('span');
     if (INFO && now() < INFO.open) sl.textContent = 'Opens in ' + fmt(INFO.open - now());
     else if (INFO && INFO.isPaused) sl.textContent = 'Bank paused';
+    else if (soon(plan)) sl.textContent = 'Plan opens in ' + fmt(LONG_AT - now());
     else if (INFO && rate === 0n) sl.textContent = 'Plan not open yet';
     else sl.textContent = picked.size > 1 ? 'Stake ' + picked.size + ' Gobz' : 'Stake in the bank';
     $('allBtn').hidden = !me || !mine.length;
     $('allBtn').textContent = picked.size === mine.length && mine.length ? 'Clear' : 'Select all';
     const readyChosen = [...chosen].filter((id) => { const s = staked.find((x) => x.id === id); return s && s.end <= now(); });
     $('claimBtn').disabled = busy || !readyChosen.length;
-    $('restakeBtn').disabled = busy || !readyChosen.length || !INFO || INFO.isPaused || rate === 0n;
+    $('restakeBtn').disabled = busy || !readyChosen.length || !INFO || INFO.isPaused || rate === 0n || soon(plan);
     $('claimBtn').querySelector('span').textContent = readyChosen.length ? 'Claim ETH and Gobz (' + readyChosen.length + ')' : 'Claim ETH and Gobz';
   }
 
@@ -1230,7 +958,9 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
   $('owedBtn').onclick = () => send((s) => new E.Contract(VAULT, VABI, s).claimOwed(E.ZeroAddress), 'claimMsg', 'Confirm in your wallet...', 'Waiting ETH sent to your wallet.');
 
   paintPlans(); paintPicks(); tickOpen(); loadInfo();
-  setInterval(() => { tickOpen(); if (INFO && now() < INFO.open + 2) paintButtons(); document.querySelectorAll('.srow .st[data-end]').forEach((el) => { const left = Number(el.dataset.end) - now(); if (left <= 0 && !el.classList.contains('ok')) { paintStakes(); } else if (left > 0) el.textContent = 'Unlocks in ' + fmt(left); }); }, 1000);
+  setInterval(loadInfo, 60000);
+  let wasSoon = now() < LONG_AT;
+  setInterval(() => { tickOpen(); if (wasSoon) { if (now() >= LONG_AT) { wasSoon = false; paintPlans(); paintButtons(); } else document.querySelectorAll('[data-pcd]').forEach((el) => { el.textContent = fmt(LONG_AT - now()); }); } if (INFO && now() < INFO.open + 2) paintButtons(); document.querySelectorAll('.srow .st[data-end]').forEach((el) => { const left = Number(el.dataset.end) - now(); if (left <= 0 && !el.classList.contains('ok')) { paintStakes(); } else if (left > 0) el.textContent = 'Unlocks in ' + fmt(left); }); }, 1000);
   setInterval(loadInfo, 60000);
 
   const cv = $('bank'), c = cv.getContext('2d');
@@ -1256,6 +986,147 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
     fr++;
   }
   Promise.all(jobs).then(() => { draw(); setInterval(draw, 110); });
+})();
+
+const GobzPool = (() => {
+  const FEE = '0x6D5daFdb195f21F78D38D8d9883a40839BFd5b38';
+  const WETH = '0x0bd7d308f8e1639fab988df18a8011f41eacad73';
+  const SKIP = ['0xe20a31f15fd08a21dc7e9ed3364f5de4021a1765', FEE.toLowerCase()];
+  const API = 'https://robinhoodchain.blockscout.com/api/v2/addresses/' + FEE;
+  const RPC = 'https://rpc.mainnet.chain.robinhood.com';
+  const FROM = Date.parse('2026-12-15T18:00:00Z'), DAY = 864e5, HOLD = 6n, CUT = 10n;
+  const roundStart = (t) => { const d = new Date(t); let s = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 15); if (s > t) s -= DAY; return s; };
+  const low = (v) => String(v || '').toLowerCase();
+  let events = [];
+
+  async function pull(path, stop) {
+    const out = []; let q = '';
+    for (let i = 0; i < 12; i++) {
+      const r = await fetch(API + path + (q ? '&' + q : ''), { headers: { accept: 'application/json' } });
+      if (!r.ok) throw new Error('explorer ' + r.status);
+      const j = await r.json();
+      const items = j.items || [];
+      out.push(...items);
+      const last = items[items.length - 1];
+      if (!j.next_page_params || !last || Date.parse(last.timestamp) < stop) break;
+      q = new URLSearchParams(j.next_page_params).toString();
+    }
+    return out;
+  }
+
+  async function refresh() {
+    const stop = Math.max(roundStart(Date.now()) - DAY, FROM);
+    const [a, b] = await Promise.all([
+      pull('/internal-transactions?filter=to', stop),
+      pull('/token-transfers?type=ERC-20&filter=to&token=' + WETH, stop).catch(() => [])
+    ]);
+    const ev = [];
+    for (const x of a) {
+      if (x.success === false || x.error) continue;
+      if (low(x.to && x.to.hash) && low(x.to.hash) !== low(FEE)) continue;
+      if (SKIP.includes(low(x.from && x.from.hash))) continue;
+      const v = BigInt(x.value || '0');
+      if (v > 0n) ev.push({ t: Date.parse(x.timestamp), v, h: x.transaction_hash, k: 'ETH' });
+    }
+    for (const x of b) {
+      if (low(x.token && (x.token.address_hash || x.token.address)) !== WETH) continue;
+      if (low(x.to && x.to.hash) !== low(FEE)) continue;
+      if (SKIP.includes(low(x.from && x.from.hash))) continue;
+      const v = BigInt((x.total && x.total.value) || '0');
+      if (v > 0n) ev.push({ t: Date.parse(x.timestamp), v, h: x.transaction_hash || x.tx_hash, k: 'WETH' });
+    }
+    events = ev.filter((e) => e.t >= FROM).sort((p, q) => q.t - p.t);
+    return events;
+  }
+
+  function calc(now) {
+    now = now || Date.now();
+    const rs = roundStart(now), cs = Math.max(rs, FROM), ps = Math.max(rs - DAY, FROM);
+    let cur = 0n, prev = 0n;
+    for (const e of events) {
+      if (e.t >= cs && e.t <= now) cur += e.v;
+      else if (rs > FROM && e.t >= ps && e.t < cs) prev += e.v;
+    }
+    return { started: now >= FROM, curIn: cur, cur: cur * HOLD / CUT, prevIn: prev, prev: prev * HOLD / CUT, next: now < FROM ? FROM : rs + DAY, feed: events.filter((e) => e.t <= now).slice(0, 4) };
+  }
+
+  async function balance() {
+    const body = [
+      { jsonrpc: '2.0', id: 1, method: 'eth_getBalance', params: [FEE, 'latest'] },
+      { jsonrpc: '2.0', id: 2, method: 'eth_call', params: [{ to: WETH, data: '0x70a08231' + FEE.slice(2).toLowerCase().padStart(64, '0') }, 'latest'] }
+    ];
+    const r = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json();
+    const get = (id) => { const x = (Array.isArray(j) ? j : []).find((y) => y.id === id); return x && x.result && x.result !== '0x' ? BigInt(x.result) : 0n; };
+    return { eth: get(1), weth: get(2) };
+  }
+
+  function fmt(w, dp) {
+    dp = dp || 6;
+    if (w == null) return '-';
+    const neg = w < 0n; if (neg) w = -w;
+    const whole = w / 10n ** 18n, frac = (w % 10n ** 18n).toString().padStart(18, '0');
+    let f = frac.slice(0, dp).replace(/0+$/, '');
+    if (whole === 0n && !f && w > 0n) { const i = frac.search(/[1-9]/); f = frac.slice(0, i + 2).replace(/0+$/, ''); }
+    return (neg ? '-' : '') + whole.toLocaleString('en-US') + (f ? '.' + f : '') + ' ETH';
+  }
+
+  return { FEE, FROM, refresh, calc, balance, fmt };
+})();
+
+(function feePool() {
+  const $ = (id) => document.getElementById(id);
+  if (!$('fpTo')) return;
+  const P = GobzPool, F = P.fmt;
+  let loaded = false, failed = false, shown = null;
+  const pad = (x) => String(x).padStart(2, '0');
+  const dur = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return (d ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s % 60); };
+  const ago = (t) => { const s = Math.max(0, Math.floor((Date.now() - t) / 1000)); if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + 'm ago'; return Math.floor(s / 3600) + 'h ago'; };
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function bump(el, text) {
+    if (el.textContent === text) return;
+    el.textContent = text;
+    if (calm) return;
+    el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  }
+
+  function paint() {
+    const c = P.calc(), now = Date.now();
+    $('fpResetTxt').textContent = c.started ? 'New round in' : 'Counting starts in';
+    $('fpReset').textContent = dur(c.next - now);
+    if (!loaded) { $('fpTo').textContent = failed ? 'Updating' : 'Loading'; return; }
+    const staked = Number(window.GOBZ_STAKED || 0);
+    bump($('fpTo'), F(c.cur));
+    $('fpIn').textContent = F(c.curIn);
+    $('fpDev').textContent = F(c.curIn - c.cur);
+    $('fpPrev').textContent = F(c.prev);
+    const per = staked > 0 ? c.cur / BigInt(staked) : null;
+    const perTxt = per == null ? 'No Gobz staked yet' : F(per, 8);
+    $('fpPer').textContent = perTxt;
+    window.GOBZ_SHARE = per == null ? '' : F(per, 8);
+    document.querySelectorAll('[data-share]').forEach((el) => { el.textContent = window.GOBZ_SHARE ? 'Pool share this round about ' + window.GOBZ_SHARE : ''; });
+    const key = c.feed.map((e) => e.h + e.v).join();
+    if (key !== shown || now % 30000 < 1000) {
+      shown = key;
+      $('fpFeed').innerHTML = c.feed.length
+        ? c.feed.map((e) => '<a href="https://robinhoodchain.blockscout.com/tx/' + e.h + '" target="_blank" rel="noopener"><b>+' + F(e.v).replace(' ETH', ' ' + e.k) + '</b><span>' + ago(e.t) + '</span></a>').join('')
+        : '<p>' + (c.started ? 'No creator fees yet this round. New fees show up here as they land.' : 'Fees are counted from the end of the mint.') + '</p>';
+    }
+  }
+
+  async function pull() {
+    try { await P.refresh(); loaded = true; failed = false; } catch (e) { failed = true; }
+    paint();
+  }
+  async function bal() {
+    try { const b = await P.balance(); $('fpBal').textContent = F(b.eth) + (b.weth > 0n ? ' + ' + F(b.weth).replace(' ETH', ' WETH') : ''); } catch (e) {}
+  }
+
+  pull(); bal(); paint();
+  setInterval(paint, 1000);
+  setInterval(pull, 30000);
+  setInterval(bal, 10000);
 })();
 
 </script>

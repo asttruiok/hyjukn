@@ -53,11 +53,19 @@ body.ok .gate{display:none}
       <div class="stat"><small>Reward asset</small><b id="sAsset">-</b></div>
     </div>
   </div>
+  <div class="card"><h2>Holder pool</h2><p>Holders get 6% of the 10% creator fee. A round runs from 15:00 UTC to 15:00 UTC.</p>
+    <div class="grid">
+      <div class="stat"><small>This round so far</small><b id="hCur">-</b></div>
+      <div class="stat"><small>Last round</small><b id="hPrev">-</b></div>
+      <div class="stat"><small>Gobz staked now</small><b id="hStk">-</b></div>
+      <div class="stat"><small>Last round per staked Gobz</small><b id="hSug">-</b></div>
+    </div>
+  </div>
   <p class="gate" id="gate">Connect the owner wallet to use the controls.</p>
   <div class="lock">
     <div class="card"><h2>Set rewards</h2><p>ETH each Gobz gets for the whole plan. Only new stakes use the new numbers. Write 0 to close a plan.</p>
       <div class="row"><div><label>24 Hours</label><input id="r0" inputmode="decimal" placeholder="0.0005"></div><div><label>7 Days</label><input id="r1" inputmode="decimal" placeholder="0.005"></div><div><label>30 Days</label><input id="r2" inputmode="decimal" placeholder="0.03"></div></div>
-      <button id="bRates">Save rewards</button><div class="msg" id="mRates"></div></div>
+      <button id="bRates">Save rewards</button> <button id="bSug" type="button">Fill 24 Hours from last round</button><div class="msg" id="mRates"></div></div>
     <div class="card"><h2>Add ETH to the pool</h2><p>Send creator fee ETH into the bank so people can stake.</p>
       <label>Amount in ETH</label><input id="dep" inputmode="decimal" placeholder="0.5">
       <button id="bDep">Add ETH</button><div class="msg" id="mDep"></div></div>
@@ -77,6 +85,92 @@ body.ok .gate{display:none}
   </div>
 </div>
 <script>
+const GobzPool = (() => {
+  const FEE = '0x6D5daFdb195f21F78D38D8d9883a40839BFd5b38';
+  const WETH = '0x0bd7d308f8e1639fab988df18a8011f41eacad73';
+  const SKIP = ['0xe20a31f15fd08a21dc7e9ed3364f5de4021a1765', FEE.toLowerCase()];
+  const API = 'https://robinhoodchain.blockscout.com/api/v2/addresses/' + FEE;
+  const RPC = 'https://rpc.mainnet.chain.robinhood.com';
+  const FROM = Date.parse('2026-12-15T18:00:00Z'), DAY = 864e5, HOLD = 6n, CUT = 10n;
+  const roundStart = (t) => { const d = new Date(t); let s = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 15); if (s > t) s -= DAY; return s; };
+  const low = (v) => String(v || '').toLowerCase();
+  let events = [];
+
+  async function pull(path, stop) {
+    const out = []; let q = '';
+    for (let i = 0; i < 12; i++) {
+      const r = await fetch(API + path + (q ? '&' + q : ''), { headers: { accept: 'application/json' } });
+      if (!r.ok) throw new Error('explorer ' + r.status);
+      const j = await r.json();
+      const items = j.items || [];
+      out.push(...items);
+      const last = items[items.length - 1];
+      if (!j.next_page_params || !last || Date.parse(last.timestamp) < stop) break;
+      q = new URLSearchParams(j.next_page_params).toString();
+    }
+    return out;
+  }
+
+  async function refresh() {
+    const stop = Math.max(roundStart(Date.now()) - DAY, FROM);
+    const [a, b] = await Promise.all([
+      pull('/internal-transactions?filter=to', stop),
+      pull('/token-transfers?type=ERC-20&filter=to&token=' + WETH, stop).catch(() => [])
+    ]);
+    const ev = [];
+    for (const x of a) {
+      if (x.success === false || x.error) continue;
+      if (low(x.to && x.to.hash) && low(x.to.hash) !== low(FEE)) continue;
+      if (SKIP.includes(low(x.from && x.from.hash))) continue;
+      const v = BigInt(x.value || '0');
+      if (v > 0n) ev.push({ t: Date.parse(x.timestamp), v, h: x.transaction_hash, k: 'ETH' });
+    }
+    for (const x of b) {
+      if (low(x.token && (x.token.address_hash || x.token.address)) !== WETH) continue;
+      if (low(x.to && x.to.hash) !== low(FEE)) continue;
+      if (SKIP.includes(low(x.from && x.from.hash))) continue;
+      const v = BigInt((x.total && x.total.value) || '0');
+      if (v > 0n) ev.push({ t: Date.parse(x.timestamp), v, h: x.transaction_hash || x.tx_hash, k: 'WETH' });
+    }
+    events = ev.filter((e) => e.t >= FROM).sort((p, q) => q.t - p.t);
+    return events;
+  }
+
+  function calc(now) {
+    now = now || Date.now();
+    const rs = roundStart(now), cs = Math.max(rs, FROM), ps = Math.max(rs - DAY, FROM);
+    let cur = 0n, prev = 0n;
+    for (const e of events) {
+      if (e.t >= cs && e.t <= now) cur += e.v;
+      else if (rs > FROM && e.t >= ps && e.t < cs) prev += e.v;
+    }
+    return { started: now >= FROM, curIn: cur, cur: cur * HOLD / CUT, prevIn: prev, prev: prev * HOLD / CUT, next: now < FROM ? FROM : rs + DAY, feed: events.filter((e) => e.t <= now).slice(0, 4) };
+  }
+
+  async function balance() {
+    const body = [
+      { jsonrpc: '2.0', id: 1, method: 'eth_getBalance', params: [FEE, 'latest'] },
+      { jsonrpc: '2.0', id: 2, method: 'eth_call', params: [{ to: WETH, data: '0x70a08231' + FEE.slice(2).toLowerCase().padStart(64, '0') }, 'latest'] }
+    ];
+    const r = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json();
+    const get = (id) => { const x = (Array.isArray(j) ? j : []).find((y) => y.id === id); return x && x.result && x.result !== '0x' ? BigInt(x.result) : 0n; };
+    return { eth: get(1), weth: get(2) };
+  }
+
+  function fmt(w, dp) {
+    dp = dp || 6;
+    if (w == null) return '-';
+    const neg = w < 0n; if (neg) w = -w;
+    const whole = w / 10n ** 18n, frac = (w % 10n ** 18n).toString().padStart(18, '0');
+    let f = frac.slice(0, dp).replace(/0+$/, '');
+    if (whole === 0n && !f && w > 0n) { const i = frac.search(/[1-9]/); f = frac.slice(0, i + 2).replace(/0+$/, ''); }
+    return (neg ? '-' : '') + whole.toLocaleString('en-US') + (f ? '.' + f : '') + ' ETH';
+  }
+
+  return { FEE, FROM, refresh, calc, balance, fmt };
+})();
+
 (function(){
 const E=window.ethers,CHAIN=4663,HEX='0x1237',RPC='https://rpc.mainnet.chain.robinhood.com',VAULT='0xE20A31F15fd08a21DC7e9Ed3364f5De4021A1765';
 const ABI=['function info() view returns (uint256[3] rates, uint256[3] durations, uint256[3] counts, address asset, uint256 poolBalance, uint256 poolReserved, uint256 open, bool isPaused)','function owner() view returns (address)','function setRewards(uint256,uint256,uint256)','function setRewardAsset(address)','function setOpenAt(uint256)','function setPaused(bool)','function withdrawFree(address,uint256,address)','function emergencyWithdraw(address,address)','function rewardAsset() view returns (address)'];
@@ -107,6 +201,10 @@ async function signer(){
 async function run(btn,msg,fn,done){btn.disabled=true;say(msg,'Confirm in your wallet...');try{const s=await signer();const tx=await fn(s,new E.Contract(VAULT,ABI,s));say(msg,'Waiting for the network...');await tx.wait();say(msg,done);await load()}catch(e){say(msg,why(e),true)}btn.disabled=false}
 const num=v=>{v=String(v).trim();if(!/^\d*\.?\d+$/.test(v))throw new Error('Write a number, like 0.005');return E.parseEther(v)};
 $('conn').onclick=async()=>{try{const a=await window.ethereum.request({method:'eth_requestAccounts'});me=E.getAddress(a[0]);await signer();$('who').textContent=me.slice(0,6)+'...'+me.slice(-4);$('conn').textContent='Connected';await load()}catch(e){$('gate').textContent=why(e)}};
+let SUG=null;
+async function pool(){try{await GobzPool.refresh();const c=GobzPool.calc(),F=GobzPool.fmt;$('hCur').textContent=F(c.cur);$('hPrev').textContent=F(c.prev);const n=INFO?[...INFO.counts].reduce((a,b)=>a+Number(b),0):0;$('hStk').textContent=String(n);SUG=n>0?c.prev/BigInt(n):null;$('hSug').textContent=SUG==null?'No Gobz staked':F(SUG,8)}catch(e){$('hCur').textContent='Explorer not reachable'}}
+setTimeout(pool,1500);setInterval(pool,30000);
+$('bSug').onclick=()=>{if(SUG==null||SUG===0n)return say('mRates','Nothing to fill yet.',true);$('r0').value=E.formatEther(SUG);say('mRates','Filled. Check it, then press Save rewards.')};
 $('bRates').onclick=()=>{let r;try{r=[0,1,2].map(k=>num($('r'+k).value||'0'))}catch(e){return say('mRates',e.message,true)}run($('bRates'),'mRates',(s,v)=>v.setRewards(r[0],r[1],r[2]),'Rewards saved.')};
 $('bDep').onclick=()=>{let a;try{a=num($('dep').value)}catch(e){return say('mDep',e.message,true)}run($('bDep'),'mDep',s=>s.sendTransaction({to:VAULT,value:a}),'ETH added to the pool.')};
 $('bOpen').onclick=()=>{const v=$('openAt').value;if(!v)return say('mOpen','Pick a date and time.',true);const t=Math.floor(Date.parse(v+':00Z')/1000);run($('bOpen'),'mOpen',(s,c)=>c.setOpenAt(t),'Open time saved.')};
