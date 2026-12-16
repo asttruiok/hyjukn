@@ -708,9 +708,9 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
     'function claimAndRestake(uint256[] ids, uint8 plan)',
     'function claimOwed(address asset)'
   ];
-  const NABI = ['function isApprovedForAll(address,address) view returns (bool)', 'function setApprovalForAll(address,bool)', 'function totalSupply() view returns (uint256)', 'function balanceOf(address) view returns (uint256)', 'function tokenURI(uint256) view returns (string)'];
+  const NABI = ['function isApprovedForAll(address,address) view returns (bool)', 'function setApprovalForAll(address,bool)', 'function totalSupply() view returns (uint256)', 'function balanceOf(address) view returns (uint256)', 'function tokenURI(uint256) view returns (string)', 'function ownerOf(uint256) view returns (address)'];
   const E = window.ethers;
-  const ro = E ? new E.JsonRpcProvider(RPC, CHAIN, { staticNetwork: true }) : null;
+  const ro = E ? new E.JsonRpcProvider(RPC, CHAIN, { staticNetwork: true, batchMaxCount: 1 }) : null;
   const vR = ro ? new E.Contract(VAULT, VABI, ro) : null, nR = ro ? new E.Contract(NFT, NABI, ro) : null;
   const NAMES = ['24 Hours', '7 Days', '30 Days'], DAYS = [1, 7, 30];
   let WP = null, WALLETS = [];
@@ -784,18 +784,107 @@ const STK = {"scene":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIA
   }
   function setPic(el, id) { picOf(id).then((s) => { if (s && el) el.src = s; }); }
 
+  const BS = 'https://robinhoodchain.blockscout.com/api/v2';
+  const low = (v) => String(v || '').toLowerCase();
+  async function getJson(url, ms) {
+    const c = new AbortController(); const t = setTimeout(() => c.abort(), ms || 8000);
+    try { const r = await fetch(url, { signal: c.signal, headers: { accept: 'application/json' } }); if (!r.ok) throw new Error('http ' + r.status); return await r.json(); }
+    finally { clearTimeout(t); }
+  }
+  async function rpcBatch(body) {
+    const c = new AbortController(); const t = setTimeout(() => c.abort(), 12000);
+    try {
+      const r = await fetch(RPC, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: c.signal });
+      if (!r.ok) throw new Error('http ' + r.status);
+      const j = await r.json();
+      if (!Array.isArray(j)) throw new Error('no batch');
+      return j;
+    } finally { clearTimeout(t); }
+  }
+  async function ownerIs(id, pad) {
+    for (let k = 0; k < 2; k++) {
+      try { const o = await nR.ownerOf(id); return low(o).slice(2) === pad; } catch (e) { if (k) return false; }
+    }
+    return false;
+  }
+  async function fromExplorer(addr, want) {
+    const ids = new Set(), pad = low(addr).slice(2);
+    const take = (it) => {
+      const tk = low(it.token && (it.token.address_hash || it.token.address));
+      if (tk && tk !== low(NFT)) return;
+      const id = Number(it.id != null ? it.id : it.token_id);
+      if (!Number.isFinite(id)) return;
+      ids.add(id);
+      const im = it.image_url || (it.metadata && (it.metadata.image || it.metadata.image_url));
+      if (im && !imgs[id]) imgs[id] = ipfs(im);
+    };
+    const tries = [
+      BS + '/tokens/' + NFT + '/instances?holder_address_hash=' + addr,
+      BS + '/addresses/' + addr + '/nft?type=ERC-721'
+    ];
+    for (const base of tries) {
+      try {
+        let q = '';
+        for (let p = 0; p < 30; p++) {
+          const j = await getJson(base + (q ? '&' + q : ''));
+          (j.items || []).forEach(take);
+          if (!j.next_page_params || ids.size >= want) break;
+          q = new URLSearchParams(j.next_page_params).toString();
+        }
+      } catch (e) {}
+      if (ids.size >= want) break;
+    }
+    if (!ids.size) return [];
+    const list = [...ids];
+    const ok = [];
+    for (let i = 0; i < list.length; i += 20) {
+      const part = list.slice(i, i + 20);
+      const res = await Promise.all(part.map((id) => ownerIs(id, pad)));
+      part.forEach((id, k) => { if (res[k]) ok.push(id); });
+    }
+    return ok;
+  }
+  async function fromChain(addr, want, total) {
+    const out = [], pad = low(addr).slice(2), SIZE = 25;
+    const chunks = [];
+    for (let start = 0; start <= total + 1; start += SIZE) chunks.push(start);
+    let ci = 0;
+    async function worker() {
+      while (ci < chunks.length && out.length < want) {
+        const start = chunks[ci++];
+        const end = Math.min(start + SIZE, total + 2);
+        const body = [];
+        for (let id = start; id < end; id++) body.push({ jsonrpc: '2.0', id: id, method: 'eth_call', params: [{ to: NFT, data: '0x6352211e' + id.toString(16).padStart(64, '0') }, 'latest'] });
+        let res = null;
+        for (let k = 0; k < 2 && !res; k++) { try { res = await rpcBatch(body); } catch (e) { await new Promise((r) => setTimeout(r, 400)); } }
+        if (res) {
+          const got = new Set();
+          res.forEach((r) => { got.add(r.id); if (r.result && r.result.length >= 66 && r.result.slice(-40).toLowerCase() === pad) out.push(r.id); });
+          const miss = body.map((b) => b.id).filter((id) => !got.has(id) || res.find((r) => r.id === id && r.error));
+          for (const id of miss) if (await ownerIs(id, pad)) out.push(id);
+        } else {
+          for (let id = start; id < end; id += 10) {
+            const ids = []; for (let j = id; j < Math.min(id + 10, end); j++) ids.push(j);
+            const r = await Promise.all(ids.map((x) => ownerIs(x, pad)));
+            ids.forEach((x, k) => { if (r[k]) out.push(x); });
+          }
+        }
+      }
+    }
+    await Promise.all([worker(), worker(), worker()]);
+    return [...new Set(out)];
+  }
   async function scanOwned(addr) {
     const want = Number(await nR.balanceOf(addr));
     if (!want) return [];
-    let total = 0; try { total = Number(await nR.totalSupply()); } catch (e) { total = 2500; }
-    const out = [], pad = addr.slice(2).toLowerCase();
-    for (let start = 0; start <= total + 1 && out.length < want; start += 250) {
-      const body = [];
-      for (let id = start; id < Math.min(start + 250, total + 2); id++) body.push({ jsonrpc: '2.0', id: id, method: 'eth_call', params: [{ to: NFT, data: '0x6352211e' + id.toString(16).padStart(64, '0') }, 'latest'] });
-      const res = await (await fetch(RPC, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json();
-      (Array.isArray(res) ? res : []).forEach((r) => { if (r.result && r.result.length >= 66 && r.result.slice(-40).toLowerCase() === pad) out.push(r.id); });
+    let got = [];
+    try { got = await fromExplorer(addr, want); } catch (e) { got = []; }
+    if (got.length < want) {
+      let total = 0; try { total = Number(await nR.totalSupply()); } catch (e) { total = 2500; }
+      const more = await fromChain(addr, want, total || 2500);
+      got = [...new Set(got.concat(more))];
     }
-    return out.sort((a, b) => a - b);
+    return got.sort((a, b) => a - b);
   }
 
   function paintPicks() {
